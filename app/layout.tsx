@@ -20,6 +20,13 @@ const metadataBase = new URL(siteOrigin() ?? "http://localhost:3000");
 const title = pageTitle;
 const description = `Join us for the Nikkah of ${fullCoupleNames} on ${ceremonyDate?.full ?? "the confirmed date"}.`;
 
+const scriptFont = localFont({
+  src: [{ path: "../node_modules/@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2", weight: "400", style: "normal" }],
+  variable: "--card-script-font",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+
 export const viewport: Viewport = { themeColor: "#fcf5e9", viewportFit: "cover" };
 
 export const metadata: Metadata = {
@@ -47,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={displayFont.variable}>
+    <html lang="en" className={`${displayFont.variable} ${scriptFont.variable}`}>
       <body>{children}</body>
     </html>
   );

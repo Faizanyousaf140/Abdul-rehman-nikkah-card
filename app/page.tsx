@@ -6,22 +6,9 @@ import Countdown from "./countdown";
 import InvitationShell from "./cover";
 import { GuestGreeting } from "./guest";
 import GuestActions from "./guest-actions";
-import { ArchWindow, DrawnBorder, GoldRule, Line, ParallaxRose, Petals, ScrollProgress, Section, ShiningNames, VerseWords } from "./motion";
+import { ArchWindow, DrawnBorder, GoldRule, HeroBackdrop, Line, PaperSheet, Petals, ScrollProgress, Section, ShiningNames, VerseWords } from "./motion";
 import ScratchDate from "./scratch-date";
 import { Ornament } from "./stationery-art";
-
-function PaperFrame() {
-  return (
-    <>
-      <div className="card-frame" aria-hidden="true" />
-      <div className="card-arch" aria-hidden="true" />
-      <div className="card-corner card-corner-top" aria-hidden="true" />
-      <div className="card-corner card-corner-bottom" aria-hidden="true" />
-      <ParallaxRose position="top" />
-      <ParallaxRose position="bottom" />
-    </>
-  );
-}
 
 function CeremonyDate() {
   const { scratchDate } = invitation;
@@ -58,7 +45,7 @@ export default function InvitationPage() {
   const {
     couple, title, tagline, verse, blessing, hosts, hostsJoiner, namesJoiner, personalMessage, closing, contact, bismillah,
     greeting, urdu, openLabel, nasheed, soundLabels, actions, rsvp, ceremony, schedule, scheduleTitle, scheduleNote,
-    venueTitle, location, countdown, family,
+    venueTitle, dateTitle, scrollCue, location, countdown, family,
   } = invitation;
   const familyGroups = family.groups.filter((group) => group.names.some((name) => name.trim()));
   const phone = telHref(contact.phone);
@@ -73,123 +60,126 @@ export default function InvitationPage() {
     <InvitationShell kicker={title} groom={couple.groomShort} bride={couple.brideShort} date={ceremonyDate?.full ?? null} openLabel={openLabel}
       nasheed={nasheed} soundLabels={soundLabels}>
       <ScrollProgress />
-      <div className="card-presentation">
-        <article className="invitation-card" aria-labelledby="hero-heading">
-          <PaperFrame />
-          <div className="invitation-content">
-            {/* 1. Couple names and intro (animates once the cover has opened) */}
-            <Section className="hero" waitForCover aria-labelledby="hero-heading">
-              <Petals />
-              <GuestGreeting english={greeting} urdu={urdu?.greeting} />
-              <Line as="p" className="small-heading hero-kicker">{title}</Line>
-              <ShiningNames className="hero-names" id="hero-heading">
-                <span className="name-foil">{couple.groomShort}</span>
-                <span className="hero-ampersand">&amp;</span>
-                <span className="name-foil">{couple.brideShort}</span>
-              </ShiningNames>
-              <Line as="p" className="hero-tagline">{tagline}</Line>
-              <GoldRule />
-            </Section>
+      <div className="invitation-flow">
+        {/* Opening screen: names and date over the ivory rose photograph */}
+        <Section className="hero" waitForCover aria-labelledby="hero-heading">
+          <HeroBackdrop />
+          <Petals />
+          <div className="hero-inner">
+            <GuestGreeting english={greeting} urdu={urdu?.greeting} />
+            <Line as="p" className="small-heading hero-kicker">{title}</Line>
+            <ShiningNames className="hero-names" id="hero-heading">
+              <span className="name-foil">{couple.groomShort}</span>
+              <span className="hero-ampersand">&amp;</span>
+              <span className="name-foil">{couple.brideShort}</span>
+            </ShiningNames>
+            {ceremonyDate && <Line as="p" className="hero-date">{ceremonyDate.full}</Line>}
+            <Line as="p" className="scroll-cue">{scrollCue}<span className="scroll-chevron" aria-hidden="true" /></Line>
+          </div>
+        </Section>
 
-            {/* 2. Verse */}
-            <Section className="verse" aria-label={verse.reference}>
-              <Line as="p" className="bismillah" lang="ar-Latn">{bismillah}</Line>
-              <blockquote>
-                <VerseWords className="verse-arabic" text={verse.arabic} />
-                <Line as="p" className="verse-translation">“{verse.translation}”</Line>
-              </blockquote>
-              <Line as="p" className="verse-reference">{verse.reference}</Line>
-            </Section>
+        {/* Page 1: Bismillah and the verse */}
+        <PaperSheet seed={11} roses={["top-left", "top-right"]} className="sheet-verse">
+          <Section className="verse" aria-label={verse.reference}>
+            <Line as="p" className="bismillah" lang="ar-Latn">{bismillah}</Line>
+            <Line as="p" className="script-tagline">{tagline}</Line>
+            <GoldRule />
+            <blockquote>
+              <VerseWords className="verse-arabic" text={verse.arabic} />
+              <Line as="p" className="verse-translation">“{verse.translation}”</Line>
+            </blockquote>
+            <Line as="p" className="verse-reference">{verse.reference}</Line>
+          </Section>
+        </PaperSheet>
 
-            {/* 3. Invitation text, inside the growing arch window */}
-            <Section className="invitation-text" aria-label={title}>
-              <ArchWindow>
-                <Line as="p" className="invitation-copy">{blessing}</Line>
-                {hosts.map((host, index) => (
-                  <Fragment key={host.name}>
-                    {index > 0 && <Line as="p" className="hosts-joiner">{hostsJoiner}</Line>}
-                    <Line as="p" className="invitation-hosts">{host.name}</Line>
-                    <Line as="p" className="invitation-copy host-invitation">{host.invite}</Line>
-                  </Fragment>
-                ))}
-                <p className="couple-names">
-                  <Line as="span" innerClassName="name-foil">{couple.groom}</Line>
-                  <Line as="span" className="names-joiner">{namesJoiner}</Line>
-                  <Line as="span" innerClassName="name-foil">{couple.bride}</Line>
-                </p>
-                <Line as="p" className="invitation-copy">{personalMessage}</Line>
-              </ArchWindow>
-            </Section>
+        {/* Page 2: the invitation, the date and the countdown */}
+        <PaperSheet seed={29} roses={["top-right", "bottom-left"]} className="sheet-invite">
+          <Section className="invitation-text" aria-label={title}>
+            <ArchWindow>
+              <Line as="p" className="invitation-copy">{blessing}</Line>
+              {hosts.map((host, index) => (
+                <Fragment key={host.name}>
+                  {index > 0 && <Line as="p" className="hosts-joiner">{hostsJoiner}</Line>}
+                  <Line as="p" className="invitation-hosts">{host.name}</Line>
+                  <Line as="p" className="invitation-copy host-invitation">{host.invite}</Line>
+                </Fragment>
+              ))}
+              <p className="couple-names">
+                <Line as="span" innerClassName="name-foil">{couple.groom}</Line>
+                <Line as="span" className="names-joiner">{namesJoiner}</Line>
+                <Line as="span" innerClassName="name-foil">{couple.bride}</Line>
+              </p>
+              <Line as="p" className="invitation-copy">{personalMessage}</Line>
+            </ArchWindow>
+          </Section>
 
-            {/* 4. Date with scratch reveal */}
-            <Section className="date-section" aria-label={invitation.scratchDate.label}>
-              <GoldRule />
-              <Line as="div" className="date-composition"><CeremonyDate /></Line>
-            </Section>
+          <Section className="date-section" aria-labelledby="date-heading">
+            <GoldRule />
+            <Line as="h2" className="script-title" id="date-heading">{dateTitle}</Line>
+            <Line as="div" className="date-composition"><CeremonyDate /></Line>
+          </Section>
 
-            {/* 5. Countdown */}
-            <Section className="countdown" aria-labelledby="countdown-heading">
-              <Line as="h2" className="countdown-heading" id="countdown-heading">{countdown.label}</Line>
+          <Section className="countdown" aria-labelledby="countdown-heading">
+            <Line as="h2" className="countdown-heading" id="countdown-heading">{countdown.label}</Line>
+            <Line as="div">
+              <Countdown target={ceremony.startsAt} labels={countdown.units} done={countdown.done} label={countdown.label} />
+            </Line>
+          </Section>
+        </PaperSheet>
+
+        {/* Page 3: schedule, venue, contact and calendar */}
+        <PaperSheet seed={47} roses={["top-left", "bottom-right"]} className="sheet-details">
+          <Section className="schedule" aria-labelledby="schedule-heading">
+            <CeremonySchedule events={schedule} date={ceremonyDate} title={scheduleTitle} pendingNote={scheduleNote} />
+          </Section>
+
+          <Section className="venue" aria-labelledby="venue-heading">
+            <Line as="h2" className="script-title" id="venue-heading">{venueTitle}</Line>
+            <div className="venue-box">
+              <DrawnBorder />
+              <Line as="p" className="venue-name">{ceremony.venueName}</Line>
+              <address className="venue-address">
+                {ceremony.addressLines.map((line) => <Line as="span" key={line}>{line}</Line>)}
+              </address>
               <Line as="div">
-                <Countdown target={ceremony.startsAt} labels={countdown.units} done={countdown.done} label={countdown.label} />
+                {mapsUrl ? (
+                  <a className="directions" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                    {location.directions}<span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span className="details-note">{location.pending}</span>
+                )}
               </Line>
-            </Section>
+            </div>
+          </Section>
 
-            {/* 6. Schedule */}
-            <Section className="schedule" aria-labelledby="schedule-heading">
-              <GoldRule />
-              <CeremonySchedule events={schedule} date={ceremonyDate} title={scheduleTitle} pendingNote={scheduleNote} />
-            </Section>
-
-            {/* 7. Venue with map */}
-            <Section className="venue" aria-labelledby="venue-heading">
-              <div className="venue-box">
-                <DrawnBorder />
-                <Line as="h2" className="small-heading" id="venue-heading">{venueTitle}</Line>
-                <Line as="p" className="venue-name">{ceremony.venueName}</Line>
-                <address className="venue-address">
-                  {ceremony.addressLines.map((line) => <Line as="span" key={line}>{line}</Line>)}
-                </address>
-                <Line as="div">
-                  {mapsUrl ? (
-                    <a className="directions" href={mapsUrl} target="_blank" rel="noopener noreferrer">
-                      {location.directions}<span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    <span className="details-note">{location.pending}</span>
-                  )}
+          <Section className="contact" aria-label={contact.label}>
+            <GoldRule />
+            {(hasContactName || phone) && (
+              <>
+                <Line as="p" className="invitation-copy">{contact.label}</Line>
+                <Line as="p" className="contact-line">
+                  {hasContactName && <span className="contact-name">{contact.name}</span>}{" "}
+                  {phone && <a className="contact-phone" href={phone}>{contact.phone}</a>}
                 </Line>
-              </div>
-            </Section>
+              </>
+            )}
+            <Line as="div">
+              <GuestActions title={pageTitle} labels={actions} calendar={getCalendarDetails()} rsvp={reply} />
+            </Line>
+          </Section>
+        </PaperSheet>
 
-            {/* 8. Contact and calendar */}
-            <Section className="contact" aria-label={contact.label}>
+        {/* Closing and family, on the paper backdrop with roses */}
+        <Section as="footer" className="finale">
+          <Line as="div"><Ornament /></Line>
+          <Line as="p" className="script-title closing-line">{closing}</Line>
+          <Line as="p" className="closing-names">{coupleNames}</Line>
+          {ceremonyDate && <Line as="p" className="closing-date">{ceremonyDate.full}</Line>}
+          {familyGroups.length > 0 && (
+            <div className="family" aria-labelledby="family-heading">
               <GoldRule />
-              {(hasContactName || phone) && (
-                <>
-                  <Line as="p" className="invitation-copy">{contact.label}</Line>
-                  <Line as="p" className="contact-line">
-                    {hasContactName && <span className="contact-name">{contact.name}</span>}{" "}
-                    {phone && <a className="contact-phone" href={phone}>{contact.phone}</a>}
-                  </Line>
-                </>
-              )}
-              <Line as="div">
-                <GuestActions title={pageTitle} labels={actions} calendar={getCalendarDetails()} rsvp={reply} />
-              </Line>
-            </Section>
-
-            {/* 9. Closing line */}
-            <Section as="footer" className="closing">
-              <Line as="div"><Ornament /></Line>
-              <Line as="p" className="closing-line">{closing}</Line>
-              <Line as="p" className="closing-names">{coupleNames}</Line>
-            </Section>
-
-            {/* 10. With love from the family (hidden until names are added) */}
-            {familyGroups.length > 0 && <Section className="family" aria-labelledby="family-heading">
-              <GoldRule />
-              <Line as="h2" className="family-heading" id="family-heading">{family.title}</Line>
+              <Line as="h2" className="script-title family-heading" id="family-heading">{family.title}</Line>
               {familyGroups.map((group) => (
                 <div className="family-group" key={group.label}>
                   <Line as="h3" className="small-heading">{group.label}</Line>
@@ -198,9 +188,9 @@ export default function InvitationPage() {
                   </ul>
                 </div>
               ))}
-            </Section>}
-          </div>
-        </article>
+            </div>
+          )}
+        </Section>
       </div>
     </InvitationShell>
   );

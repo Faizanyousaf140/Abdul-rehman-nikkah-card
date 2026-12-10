@@ -1,5 +1,5 @@
 import { formatLocalTime, type ScheduleEvent } from "../invitation";
-import { GoldLineDown, Line } from "./motion";
+import { Line, TimelineTrack } from "./motion";
 
 type CeremonyScheduleProps = {
   events: ScheduleEvent[];
@@ -13,20 +13,25 @@ export default function CeremonySchedule({ events, date, title, pendingNote }: C
 
   return (
     <>
-      <Line as="h2" id="schedule-heading" className="small-heading">{title}</Line>
+      <Line as="h2" id="schedule-heading" className="script-title">{title}</Line>
       {date && <Line as="p" className="schedule-date"><time dateTime={date.iso}>{date.full}</time></Line>}
-      <ol className="schedule-list" role="list">
-        {events.map((event, index) => {
-          const time = formatLocalTime(event.time);
-          return (
-            <li className="schedule-event" key={event.id}>
-              {time && <Line as="span" className="schedule-event-time"><time dateTime={`${date?.iso ?? ""}T${event.time}`}>{time}</time></Line>}
-              <Line as="span" className="schedule-event-label">{event.label}</Line>
-              {index < events.length - 1 && <GoldLineDown className="schedule-connector" />}
-            </li>
-          );
-        })}
-      </ol>
+      <div className="timeline">
+        <TimelineTrack />
+        <ol className="timeline-events" role="list">
+          {events.map((event) => {
+            const time = formatLocalTime(event.time);
+            return (
+              <li className="timeline-event" key={event.id}>
+                <Line as="span" className="timeline-time">
+                  {time ? <time dateTime={`${date?.iso ?? ""}T${event.time}`}>{time}</time> : null}
+                </Line>
+                <span className="timeline-dot" aria-hidden="true" />
+                <Line as="span" className="timeline-label">{event.label}</Line>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
       {events.some((event) => !formatLocalTime(event.time)) && <Line as="p" className="details-note">{pendingNote}</Line>}
     </>
   );

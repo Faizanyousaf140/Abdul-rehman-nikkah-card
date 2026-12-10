@@ -24,7 +24,7 @@ const details = {
     sisters: ["[SISTERS' NAMES]"],
   },
   /** Scroll animations stay off until approved ("go"). */
-  animations: false,
+  animations: true,
 };
 
 const firstLetter = (name: string) => name.match(/\p{L}/u)?.[0]?.toUpperCase() ?? "";
@@ -147,9 +147,11 @@ export const invitation = {
   },
   ceremony,
   schedule,
-  scheduleTitle: "Schedule",
+  scheduleTitle: "Schedule of Events",
   scheduleNote: "The schedule times will be shared once confirmed.",
-  venueTitle: "Venue",
+  venueTitle: "Location",
+  dateTitle: "Save the Date",
+  scrollCue: "Scroll down",
   certificate: {
     arabicLine: null as string | null,
     time: "Time", venue: "Venue",

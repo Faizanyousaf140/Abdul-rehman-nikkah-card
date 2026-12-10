@@ -8,7 +8,7 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import { Fragment, useEffect, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { invitation } from "../invitation";
 import { useCoverOpened } from "./cover";
 
@@ -161,16 +161,89 @@ export function DrawnBorder() {
   );
 }
 
-/** Effect 6: corner roses drift slightly slower than the text (at most 20px). */
-export function ParallaxRose({ position }: { position: "top" | "bottom" }) {
-  const { scrollY, scrollYProgress } = useScroll();
-  const top = useTransform(scrollY, [0, 700], [0, 20]);
-  const bottom = useTransform(scrollYProgress, [0.75, 1], [-20, 0]);
+// ── Paper pages ──────────────────────────────────────────────────────
+
+/** Small deterministic random generator so the torn edges match on server and client. */
+function seeded(seed: number) {
+  let value = seed;
+  return () => {
+    value = (value * 16807) % 2147483647;
+    return value / 2147483647;
+  };
+}
+
+/** A clip-path polygon with irregular, torn-looking top and bottom edges. */
+function tornEdges(seed: number) {
+  const random = seeded(seed);
+  const steps = 36;
+  const top: string[] = [];
+  const bottom: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const x = ((i / steps) * 100).toFixed(2) + "%";
+    top.push(`${x} ${(3 + random() * 11).toFixed(1)}px`);
+    bottom.push(`${x} calc(100% - ${(3 + random() * 11).toFixed(1)}px)`);
+  }
+  return `polygon(${[...top, ...bottom.reverse()].join(", ")})`;
+}
+
+const sheetIn: Variants = {
+  hidden: { opacity: 0, y: 56, scale: 0.97 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.9, ease } },
+};
+const bloom: Variants = {
+  hidden: { opacity: 0, scale: 0.7 },
+  show: { opacity: 1, scale: 1, transition: { duration: 0.9, delay: 0.25, ease } },
+};
+
+type RosePosition = "top-left" | "top-right" | "bottom-left" | "bottom-right";
+
+/** A torn-edged paper page that rises into view, with roses blooming at its corners. */
+export function PaperSheet({ children, seed, roses, className }: { children: ReactNode; seed: number; roses: RosePosition[]; className?: string }) {
+  const trigger = ANIMATE
+    ? { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.06 } }
+    : { initial: false as const, animate: "show" };
   return (
-    <motion.div className={"floral floral-" + position} data-motion style={ANIMATE ? { y: position === "top" ? top : bottom } : undefined} aria-hidden="true">
-      <Image src="/art/rose-corner.webp" width={720} height={720} alt="" sizes="(max-width: 540px) 33vw, 235px"
-        loading={position === "top" ? "eager" : "lazy"} />
+    <motion.div className={"sheet " + (className ?? "")} data-motion variants={sheetIn} {...trigger}>
+      <div className="sheet-shadow" aria-hidden="true">
+        <div className="sheet-paper" style={{ clipPath: tornEdges(seed) }} />
+      </div>
+      {roses.map((position) => (
+        <motion.div key={position} className={"sheet-rose sheet-rose-" + position} data-motion variants={bloom} aria-hidden="true">
+          <Image src="/art/rose-corner.webp" width={720} height={720} alt="" sizes="(max-width: 540px) 38vw, 13rem" />
+        </motion.div>
+      ))}
+      <div className="sheet-content">{children}</div>
     </motion.div>
+  );
+}
+
+/** Opening-screen photo that drifts slightly slower than the text (at most 20px). */
+export function HeroBackdrop() {
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 800], [0, 20]);
+  return (
+    <motion.div className="hero-backdrop" data-motion style={ANIMATE ? { y } : undefined} aria-hidden="true">
+      <picture>
+        <source media="(max-width: 38rem)" srcSet="/art/welcome-ivory-mobile.webp" />
+        <Image src="/art/welcome-ivory.webp" alt="" fill unoptimized loading="eager" />
+      </picture>
+    </motion.div>
+  );
+}
+
+/** Schedule timeline: the gold line fills and a rose travels down it as the guest scrolls. */
+export function TimelineTrack() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 45%"] });
+  const runner = useTransform(scrollYProgress, [0, 1], ["-100%", "0%"]);
+  return (
+    <span className="timeline-track" ref={ref} aria-hidden="true">
+      <span className="timeline-rail" />
+      <motion.span className="timeline-fill" data-motion style={ANIMATE ? { scaleY: scrollYProgress } : undefined} />
+      <motion.span className="timeline-runner" data-motion style={ANIMATE ? { y: runner } : undefined}>
+        <Image className="timeline-rose" src="/art/schedule-rose.webp" width={64} height={64} alt="" />
+      </motion.span>
+    </span>
   );
 }
 

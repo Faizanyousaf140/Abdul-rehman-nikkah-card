@@ -342,7 +342,8 @@ span.line-mask, span > .line-mask { display: block; }
   font: 600 clamp(1.45rem, 5.35cqi, 2.15rem) / 1.14 var(--font-display);
   text-wrap: balance;
 }
-.invitation-text .host-invitation { margin-top: 0.6rem; }
+.invitation-text .host-invitation { margin-top: 0.35rem; }
+.hosts-joiner { margin-block: 0.7rem 0.1rem; color: var(--gold-ink); font: italic 500 1.35rem / 1 var(--font-display); }
 .couple-names {
   margin: 0.9rem -0.1rem 0.6rem;
   color: var(--gold-ink);

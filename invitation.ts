@@ -9,7 +9,6 @@ const details = {
   /** Short names, used on the cover, headings, countdown, calendar and link preview. */
   groomShort: "Abdulrehman",
   brideShort: "Khadija",
-  relation: "grandson and son",
   city: "[CITY]",
   mapsUrl: "[GOOGLE MAPS LINK]",
   contactName: "[CONTACT NAME]",
@@ -115,7 +114,12 @@ export const invitation = {
   siteUrl: details.siteUrl,
   couple,
   animations: details.animations,
-  hosts: ["Mrs. Hakeem M. Aslam Shams", "Mr. & Mrs. Muhammad Shakeel Qaiser (Advocate)"],
+  /** Each host invites separately: grandmother first, then the parents. */
+  hosts: [
+    { name: "Mrs. Hakeem M. Aslam Shams", invite: "cordially invites you to the Nikkah ceremony of her beloved grandson" },
+    { name: "Mr. & Mrs. Muhammad Shakeel Qaiser (Advocate)", invite: "cordially invite you to the Nikkah ceremony of their beloved son" },
+  ],
+  hostsJoiner: "and",
   title: "Nikkah Invitation",
   tagline: "Two hearts, one journey, written by Allah",
   bismillah: "Bismillahir Rahmanir Raheem",
@@ -125,7 +129,6 @@ export const invitation = {
     reference: "Surah Ar-Rum (30:21)",
   },
   blessing: "With the blessings of Almighty Allah,",
-  message: `cordially invite you to the Nikkah ceremony of their beloved ${details.relation}`,
   namesJoiner: "with",
   personalMessage: "Join us for a day filled with love, happiness and blessings.",
   closing: "Hope to see you there, Insha'Allah",

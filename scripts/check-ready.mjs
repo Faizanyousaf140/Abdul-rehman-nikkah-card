@@ -1,11 +1,11 @@
 import { formatCeremonyDate, formatLocalTime, invitation, isPlaceholder, siteOrigin, telHref, validatedMapsUrl } from "../invitation.ts";
 
-const { ceremony, schedule, contact, couple, message, family, rsvp, nasheed, guestMessageTemplate } = invitation;
+const { ceremony, schedule, contact, couple, hosts, family, rsvp, nasheed, guestMessageTemplate } = invitation;
 const filled = (value) => !isPlaceholder(value);
 const checks = [
   ["Groom name", filled(couple.groom) && filled(couple.groomShort), true],
   ["Bride name", filled(couple.bride) && filled(couple.brideShort), true],
-  ["Relation (son / daughter / grandson / granddaughter)", filled(message), true],
+  ...hosts.map(({ name, invite }) => ["Host: " + name, filled(name) && filled(invite), true]),
   ["Real web address (https://...)", siteOrigin(), true],
   ["Event date (YYYY-MM-DD)", formatCeremonyDate(ceremony.date), true],
   ["Start time (HH:MM)", formatLocalTime(ceremony.time), true],

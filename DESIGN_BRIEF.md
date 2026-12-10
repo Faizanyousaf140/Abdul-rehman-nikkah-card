@@ -23,8 +23,10 @@ Bismillahir Rahmanir Raheem
 
 With the blessings of Almighty Allah,
 **Mrs. Hakeem M. Aslam Shams**
+cordially invites you to the Nikkah ceremony of her beloved grandson
+*and*
 **Mr. & Mrs. Muhammad Shakeel Qaiser (Advocate)**
-cordially invite you to the Nikkah ceremony of their beloved grandson and son
+cordially invite you to the Nikkah ceremony of their beloved son
 
 **Dr. Abdulrehman Shakeel** with **Khadija Mouzam**
 

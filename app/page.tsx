@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ceremonyDate, coupleNames, formatCeremonyDate, formatLocalTime, invitation, isPlaceholder, pageTitle, telHref, validatedMapsUrl } from "../invitation";
 import type { CalendarDetails } from "./calendar";
 import CeremonySchedule from "./ceremony-schedule";
@@ -55,7 +56,7 @@ function getCalendarDetails(): CalendarDetails | null {
 
 export default function InvitationPage() {
   const {
-    couple, title, tagline, verse, blessing, hosts, message, namesJoiner, personalMessage, closing, contact, bismillah,
+    couple, title, tagline, verse, blessing, hosts, hostsJoiner, namesJoiner, personalMessage, closing, contact, bismillah,
     greeting, urdu, openLabel, nasheed, soundLabels, actions, rsvp, ceremony, schedule, scheduleTitle, scheduleNote,
     venueTitle, location, countdown, family,
   } = invitation;
@@ -104,8 +105,13 @@ export default function InvitationPage() {
             <Section className="invitation-text" aria-label={title}>
               <ArchWindow>
                 <Line as="p" className="invitation-copy">{blessing}</Line>
-                {hosts.map((host) => <Line as="p" className="invitation-hosts" key={host}>{host}</Line>)}
-                <Line as="p" className="invitation-copy host-invitation">{message}</Line>
+                {hosts.map((host, index) => (
+                  <Fragment key={host.name}>
+                    {index > 0 && <Line as="p" className="hosts-joiner">{hostsJoiner}</Line>}
+                    <Line as="p" className="invitation-hosts">{host.name}</Line>
+                    <Line as="p" className="invitation-copy host-invitation">{host.invite}</Line>
+                  </Fragment>
+                ))}
                 <p className="couple-names">
                   <Line as="span" innerClassName="name-foil">{couple.groom}</Line>
                   <Line as="span" className="names-joiner">{namesJoiner}</Line>

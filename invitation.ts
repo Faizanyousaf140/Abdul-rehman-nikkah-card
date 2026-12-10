@@ -122,7 +122,7 @@ export const invitation = {
   hostsJoiner: "and",
   title: "Nikkah Invitation",
   tagline: "Two hearts, one journey, written by Allah",
-  bismillah: "Bismillahir Rahmanir Raheem",
+  bismillah: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
   verse: {
     arabic: "وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً",
     translation: "And He placed between you affection and mercy.",
@@ -157,8 +157,9 @@ export const invitation = {
     time: "Time", venue: "Venue",
   },
   scratchDate: {
-    label: "Scratch to reveal the date",
+    label: "Scratch each tile to reveal the date",
     keyboardLabel: "Show date",
+    captions: { day: "Day", month: "Month", year: "Year" },
     pending: "The date will be shared once confirmed.",
   },
   countdown: {

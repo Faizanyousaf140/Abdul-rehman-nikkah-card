@@ -6,28 +6,14 @@ import Countdown from "./countdown";
 import InvitationShell from "./cover";
 import { GuestGreeting } from "./guest";
 import GuestActions from "./guest-actions";
-import { ArchWindow, DrawnBorder, GoldRule, HeroBackdrop, Line, PaperSheet, Petals, ScrollProgress, Section, ShiningNames, VerseWords } from "./motion";
+import { ArchWindow, DrawnBorder, Envelope, GoldRule, HeroBackdrop, Line, PaperSheet, Petals, ScrollProgress, Section, ShiningNames, VerseWords } from "./motion";
 import ScratchDate from "./scratch-date";
 import { Ornament } from "./stationery-art";
 
 function CeremonyDate() {
   const { scratchDate } = invitation;
-  const date = ceremonyDate;
-  if (!date) return <p className="details-note date-pending">{scratchDate.pending}</p>;
-
-  return (
-    <ScratchDate label={scratchDate.label} keyboardLabel={scratchDate.keyboardLabel}>
-      <time className="ceremony-date" dateTime={date.iso}>
-        <span className="sr-only">{date.full}</span>
-        <span className="date-grid" aria-hidden="true">
-          <span className="date-side">{date.weekday}</span>
-          <span className="date-day">{date.day}</span>
-          <span className="date-side">{date.month}</span>
-        </span>
-        <span className="date-year" aria-hidden="true">{date.year}</span>
-      </time>
-    </ScratchDate>
-  );
+  if (!ceremonyDate) return <p className="details-note date-pending">{scratchDate.pending}</p>;
+  return <ScratchDate date={ceremonyDate} label={scratchDate.label} keyboardLabel={scratchDate.keyboardLabel} captions={scratchDate.captions} />;
 }
 
 function getCalendarDetails(): CalendarDetails | null {
@@ -57,7 +43,7 @@ export default function InvitationPage() {
     : null;
 
   return (
-    <InvitationShell kicker={title} groom={couple.groomShort} bride={couple.brideShort} date={ceremonyDate?.full ?? null} openLabel={openLabel}
+    <InvitationShell kicker={title} groom={couple.groom} bride={couple.bride} date={ceremonyDate?.full ?? null} openLabel={openLabel}
       nasheed={nasheed} soundLabels={soundLabels}>
       <ScrollProgress />
       <div className="invitation-flow">
@@ -69,9 +55,9 @@ export default function InvitationPage() {
             <GuestGreeting english={greeting} urdu={urdu?.greeting} />
             <Line as="p" className="small-heading hero-kicker">{title}</Line>
             <ShiningNames className="hero-names" id="hero-heading">
-              <span className="name-foil">{couple.groomShort}</span>
+              <span className="name-foil">{couple.groom}</span>
               <span className="hero-ampersand">&amp;</span>
-              <span className="name-foil">{couple.brideShort}</span>
+              <span className="name-foil">{couple.bride}</span>
             </ShiningNames>
             {ceremonyDate && <Line as="p" className="hero-date">{ceremonyDate.full}</Line>}
             <Line as="p" className="scroll-cue">{scrollCue}<span className="scroll-chevron" aria-hidden="true" /></Line>
@@ -81,14 +67,16 @@ export default function InvitationPage() {
         {/* Page 1: Bismillah and the verse */}
         <PaperSheet seed={11} roses={["top-left", "top-right"]} className="sheet-verse">
           <Section className="verse" aria-label={verse.reference}>
-            <Line as="p" className="bismillah" lang="ar-Latn">{bismillah}</Line>
+            <Line as="p" className="bismillah" lang="ar" dir="rtl">{bismillah}</Line>
             <Line as="p" className="script-tagline">{tagline}</Line>
             <GoldRule />
-            <blockquote>
-              <VerseWords className="verse-arabic" text={verse.arabic} />
-              <Line as="p" className="verse-translation">“{verse.translation}”</Line>
-            </blockquote>
-            <Line as="p" className="verse-reference">{verse.reference}</Line>
+            <Envelope>
+              <blockquote>
+                <VerseWords className="verse-arabic" text={verse.arabic} />
+                <Line as="p" className="verse-translation">“{verse.translation}”</Line>
+              </blockquote>
+              <Line as="p" className="verse-reference">{verse.reference}</Line>
+            </Envelope>
           </Section>
         </PaperSheet>
 

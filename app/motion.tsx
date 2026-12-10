@@ -247,6 +247,39 @@ export function TimelineTrack() {
   );
 }
 
+// ── Envelope ─────────────────────────────────────────────────────────
+
+const flapOpen: Variants = {
+  hidden: { rotateX: 0, zIndex: 4 },
+  show: {
+    rotateX: 180,
+    zIndex: 0,
+    transition: { rotateX: { duration: 0.7, ease: [0.45, 0, 0.25, 1] }, zIndex: { delay: 0.35, duration: 0 } },
+  },
+};
+const letterOut: Variants = {
+  hidden: { opacity: 0, y: "38%" },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { delay: 0.55, duration: 0.85, ease, delayChildren: 1.1, staggerChildren: STAGGER },
+  },
+};
+
+/** An envelope whose flap opens as it scrolls into view; the letter slides out with its contents. */
+export function Envelope({ children }: { children: ReactNode }) {
+  return (
+    <motion.div className="envelope" variants={container}>
+      <motion.div className="envelope-letter" data-motion variants={letterOut}>{children}</motion.div>
+      <div className="envelope-body" aria-hidden="true">
+        <span className="envelope-back" />
+        <span className="envelope-pocket" />
+        <motion.span className="envelope-flap" data-motion variants={flapOpen} />
+      </div>
+    </motion.div>
+  );
+}
+
 /** Effect 7: a thin gold progress line along the very top of the screen. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();

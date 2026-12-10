@@ -91,8 +91,8 @@ html:has(.cover) { overflow: hidden; overscroll-behavior: none; }
 .cover-kicker { color: var(--gold-ink); letter-spacing: 0.29em; }
 .cover-names {
   margin-top: 0.6rem;
-  font: 600 clamp(2.2rem, 10vw, 3.4rem) / 0.95 var(--font-display);
-  letter-spacing: -0.04em;
+  font: 600 clamp(1.95rem, 8.4vw, 2.9rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -253,7 +253,7 @@ span.line-mask, span > .line-mask { display: block; }
 .hero-names {
   margin-top: 0.4rem;
   color: var(--gold-ink);
-  font: 400 clamp(3.6rem, 17vw, 6.4rem) / 1.05 var(--font-script);
+  font: 400 clamp(2.9rem, 12.5vw, 5.4rem) / 1.08 var(--font-script);
   letter-spacing: 0;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -283,14 +283,7 @@ span.line-mask, span > .line-mask { display: block; }
 /* ── 2. Verse ──────────────────────────────────────────────────────── */
 .verse { display: grid; justify-items: center; }
 .verse .gold-rule { margin-block: 1.4rem 1.2rem; }
-.bismillah {
-  margin-bottom: 0.7rem;
-  color: var(--gold-ink);
-  font-size: clamp(0.85rem, 2.6cqi, 0.95rem);
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
+.bismillah { color: var(--gold-ink); font: 500 clamp(1.9rem, 8.5cqi, 2.5rem) / 1.7 var(--font-arabic); }
 .verse-arabic { color: var(--wine); font: 500 clamp(2rem, 6.7cqi, 3.1rem) / 1.55 var(--font-arabic); }
 .verse-word { display: inline-block; }
 .verse-translation { margin-top: 0.3rem; font: italic 500 clamp(1.25rem, 3.9cqi, 1.55rem) / 1.28 var(--font-display); }
@@ -305,6 +298,40 @@ span.line-mask, span > .line-mask { display: block; }
   line-height: 1.5;
   text-transform: uppercase;
 }
+
+/* ── Envelope holding the verse ───────────────────────────────────── */
+.envelope { position: relative; width: min(100%, 26rem); margin-top: 0.4rem; padding-bottom: 2.2rem; }
+.envelope-letter {
+  position: relative;
+  z-index: 2;
+  margin-inline: 1.1rem;
+  border: 1px solid #e3cfab;
+  padding: 1.6rem 1.1rem 5.4rem;
+  background: radial-gradient(ellipse at 50% 20%, #fff, #fffaf1 80%);
+  box-shadow: 0 0.3rem 1rem #6c462d1c;
+}
+.envelope-body { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 8.5rem; perspective: 60rem; }
+.envelope-back, .envelope-pocket, .envelope-flap { position: absolute; display: block; }
+.envelope-back { z-index: 0; inset: 0; border-radius: 0.3rem; background: linear-gradient(#e3cba3, #ecdbbb); }
+.envelope-pocket {
+  z-index: 3;
+  inset: 0;
+  border: 1px solid #c4a471;
+  border-radius: 0.3rem;
+  background: linear-gradient(150deg, #fcf1dc 10%, #e6ceaa 50%, #fff4df 50.5%, #ecd7b3 96%);
+  clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: 0 0.8rem 1.6rem #6c462d26;
+}
+.envelope-flap {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 62%;
+  background: linear-gradient(157deg, #fffaed 5%, #f0dfc0 61%, #d9bd8c);
+  clip-path: polygon(0 0, 100% 0, 52% 96%, 50% 100%, 48% 96%);
+  transform-origin: top center;
+}
+.envelope .verse-arabic { font-size: clamp(1.9rem, 8cqi, 2.6rem); }
 
 /* ── 3. Invitation text inside the arch window ─────────────────────── */
 .invitation-text { margin-top: 0; }
@@ -372,25 +399,34 @@ span.line-mask, span > .line-mask { display: block; }
 .date-section .gold-rule { margin-bottom: 1.6rem; }
 .date-composition { margin-top: 0.9rem; }
 .date-pending { margin-top: 1.2rem; }
-.scratch-date { width: min(100%, 24rem); margin-inline: auto; }
-.scratch-area { position: relative; display: grid; min-height: clamp(6rem, 17cqi, 7rem); align-items: center; }
-.scratch-coating { position: absolute; inset: 0; overflow: hidden; transition: opacity 500ms ease, visibility 0s 500ms; }
-.scratch-date[data-revealed="true"] .scratch-coating { visibility: hidden; opacity: 0; pointer-events: none; }
+.scratch-date { display: grid; justify-items: center; }
+.scratch-hint { color: var(--muted); font-size: 1rem; }
+.scratch-tiles { display: grid; width: min(100%, 22rem); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 3cqi, 0.9rem); margin-top: 0.9rem; }
+.scratch-tile { display: grid; justify-items: center; gap: 0.45rem; }
+.scratch-tile-face {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 0.9;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #cdb287;
+  border-radius: 0.5rem;
+  background: radial-gradient(ellipse at 50% 30%, #fffdf6, #fbf1df);
+  box-shadow: 0 0.35rem 0.9rem #6c462d1f, inset 0 0 0 0.25rem #fffaf1, inset 0 0 0 calc(0.25rem + 1px) #e3cfab;
+}
+.scratch-tile-value { color: var(--wine); text-align: center; }
+.tile-day, .tile-year { font: 600 clamp(2rem, 10cqi, 2.6rem) / 1 var(--font-display); font-variant-numeric: lining-nums; }
+.tile-month { font: 600 clamp(1rem, 4.8cqi, 1.3rem) / 1.1 var(--font-display); overflow-wrap: anywhere; }
+.scratch-tile-caption { color: var(--gold-ink); font-size: 0.875rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; }
+.scratch-coating { position: absolute; inset: 0; transition: opacity 500ms ease, visibility 0s 500ms; }
+.scratch-tile[data-revealed="true"] .scratch-coating { visibility: hidden; opacity: 0; pointer-events: none; }
 .scratch-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .scratch-canvas:active { cursor: grabbing; }
-.scratch-canvas:not([data-painted]) { background: #dfbd86; }
-.scratch-canvas[data-painted] + .scratch-instruction { visibility: hidden; }
-.scratch-instruction {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0.4rem;
-  color: #513223;
-  font: 600 1rem / 1.3 Georgia, serif;
-  text-transform: uppercase;
-  pointer-events: none;
-}
+.scratch-canvas:not([data-painted]) { background: linear-gradient(45deg, #c59c62, #f4deb2 55%, #d0a66c); }
+.scratch-tile[data-fallback] .scratch-coating { display: none; }
+.scratch-weekday { margin-top: 0.8rem; color: var(--wine); font: 400 clamp(2rem, 9cqi, 2.5rem) / 1.1 var(--font-script); opacity: 0; transition: opacity 600ms ease; }
+.scratch-date[data-revealed="true"] .scratch-weekday { opacity: 1; }
 .scratch-keyboard {
   min-height: 3rem;
   padding-inline: 0.8rem;
@@ -401,12 +437,7 @@ span.line-mask, span > .line-mask { display: block; }
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
-.scratch-date[data-fallback] :is(.scratch-coating, .scratch-keyboard) { display: none; }
-.ceremony-date { display: block; max-width: 22.5rem; margin-inline: auto; color: var(--wine); }
-.date-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(0.5rem, 2.7cqi, 1.12rem); }
-.date-side { border-block: 1px solid var(--gold-line); padding-block: 0.43rem; font-size: 1rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
-.date-day { font: 600 clamp(3.2rem, 11cqi, 4.85rem) / 0.85 var(--font-display); font-variant-numeric: lining-nums; }
-.date-year { display: block; margin-top: 0.5rem; color: var(--gold-ink); font-size: 1rem; font-weight: 650; letter-spacing: 0.18em; }
+.scratch-tiles:focus { outline: none; }
 
 /* ── 5. Countdown ──────────────────────────────────────────────────── */
 .countdown { max-width: 27rem; margin: clamp(1.4rem, 5cqi, 2rem) auto 0; }
@@ -519,6 +550,7 @@ span.line-mask, span > .line-mask { display: block; }
 /* ── Show everything at once: reduced motion, print, no JavaScript ─── */
 @media (prefers-reduced-motion: reduce) {
   [data-motion] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .envelope-flap { display: none; }
   .name-shine, .petals { display: none !important; }
   .scratch-coating { transition: none; }
 }
@@ -549,15 +581,18 @@ span.line-mask, span > .line-mask { display: block; }
   .verse-translation { font-size: 12pt; }
   .verse-reference { font-size: 7.5pt; }
   .verse .gold-rule { margin-block: 2mm; }
+  .envelope-body { display: none; }
+  .envelope-letter { padding: 3mm; box-shadow: none; }
+  .scratch-hint, .scratch-weekday { display: none; }
+  .scratch-tile-face { aspect-ratio: auto; padding: 2mm; }
   .arch-window { padding: 12mm 6mm 4mm; }
   .couple-names { margin-block: 1.5mm; font-size: 24pt; }
   .name-foil { background: none; color: var(--gold-ink); }
   .invitation-copy { font-size: 10pt; line-height: 1.4; }
   .invitation-hosts { margin-top: 1mm; font-size: 14pt; }
   .date-section, .venue, .contact { margin-top: 3mm; }
-  .scratch-area { min-height: 0; }
-  .date-day { font-size: 28pt; }
-  .date-side, .date-year { font-size: 9pt; }
+  .tile-day, .tile-year { font-size: 22pt; }
+  .tile-month { font-size: 12pt; }
   .timeline { margin-block: 2mm; padding-block: 0; }
   .timeline-events { gap: 2mm; }
   .timeline-time { font-size: 12pt; }

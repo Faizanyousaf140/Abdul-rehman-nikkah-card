@@ -1,13 +1,3 @@
-export function Monogram({ initials, className = "" }: { initials: readonly [string, string]; className?: string }) {
-  return (
-    <span className={"monogram " + className} aria-hidden="true">
-      <span data-monogram-glyph={initials[0]} />
-      <span className="monogram-amp" data-monogram-glyph="&" />
-      <span data-monogram-glyph={initials[1]} />
-    </span>
-  );
-}
-
 export function Ornament() {
   return (
     <svg className="flourish" viewBox="0 0 250 28" fill="none" aria-hidden="true">

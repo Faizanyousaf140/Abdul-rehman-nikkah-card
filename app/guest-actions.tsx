@@ -61,7 +61,7 @@ export default function GuestActions({ title, labels, calendar, rsvp }: GuestAct
     const url = URL.createObjectURL(new Blob([calendarFile(calendar)], { type: "text/calendar;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "baraat.ics";
+    link.download = "nikkah.ics";
     document.body.append(link);
     link.click();
     link.remove();

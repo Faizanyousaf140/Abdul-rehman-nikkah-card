@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { invitation } from "../invitation.ts";
+import { invitation, siteOrigin } from "../invitation.ts";
 
 function parseCsv(source) {
   const rows = [];
@@ -36,8 +36,8 @@ const csvLine = (fields) => fields.map((field) => '"' + String(field).replaceAll
 const normalizeName = (name) => Array.from(name.trim().replace(/\s+/gu, " ")).slice(0, 40).join("");
 
 try {
-  const base = new URL(process.env.INVITATION_URL ?? "");
-  if (!["https:", "http:"].includes(base.protocol)) throw new Error("INVITATION_URL must be a web URL.");
+  const base = new URL(process.env.INVITATION_URL || siteOrigin() || "");
+  if (!["https:", "http:"].includes(base.protocol)) throw new Error("Set the real web address in invitation.ts (details.siteUrl).");
   const template = process.env.INVITATION_MESSAGE_TEMPLATE || invitation.guestMessageTemplate;
   if (!template?.includes("{link}")) throw new Error("Add the approved message template with a {link} field.");
 

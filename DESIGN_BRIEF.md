@@ -1,49 +1,37 @@
-﻿# Baraat invitation design brief
+# Nikkah invitation design brief
 
-Create a Baraat invitation for Raza and Zunaira using ivory and gold paper, wine accents, roses, and an interactive envelope. Include a date reveal, a compact scroll-linked schedule, gentle nasheed audio, and responsive sharing and print layouts. [Live invitation](https://wedding-invitation-from-tanveer.vercel.app/)
+Create a Nikkah invitation website using the existing ivory and gold paper, wine accents and rose corner artwork. Do not redesign the card. Add a tap-to-open cover with music, a countdown, and gentle scroll animations.
 
-## Wedding details
+## Event information
 
-| Detail | Confirmed value |
+| Field | Value |
 |---|---|
-| Invitation heading | Baraat Invitation |
-| Event | Baraat & Nikah Celebration |
-| Groom | Raza |
-| Bride | Zunaira |
-| Date | Friday, 19 March 2027 |
-| Hours | 8:00 PM – 10:00 PM, Pakistan Standard Time |
-| Venue | Kareem Palace Marquee, Satyana Road, Faisalabad |
-| Directions | [View Location](https://maps.app.goo.gl/oG5Jc3ttTyqJJHWFA?g_st=iw) |
-| Contact | 0300-7281820 Muhammad Tanveer |
+| Invitation heading | Nikkah Invitation |
+| Event | Nikkah |
+| Couple | Dr. Abdulrehman Shakeel and Khadija Mouzam (short: Abdulrehman & Khadija) |
+| Date | Friday, 25 December 2026 |
+| Schedule | 3:00 PM Nikkah, 3:30 PM Lunch (Pakistan time) |
+| Venue | Hakeem House, Umer Street #7, 208 Chak Road, Kashmir Pul, Canal Road, [CITY] |
+| Contact | [CONTACT NAME], [PHONE NUMBER] |
 
-## Wording
+## Invitation text
 
-BISMILLAHIR RAHMANIR RAHEEM
+Bismillahir Rahmanir Raheem
+
+وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً
+“And He placed between you affection and mercy.” Surah Ar-Rum (30:21)
 
 With the blessings of Almighty Allah,
+**Mrs. Hakeem M. Aslam Shams**
+**Mr. & Mrs. Muhammad Shakeel Qaiser (Advocate)**
+cordially invite you to the Nikkah ceremony of their beloved grandson and son
 
-**Mr. & Mrs. Muhammad Tanveer**
+**Dr. Abdulrehman Shakeel** with **Khadija Mouzam**
 
-cordially invite you to celebrate the Marriage Ceremony of their beloved daughter
+Join us for a day filled with love, happiness and blessings.
 
-**Zunaira**
+Hope to see you there, Insha'Allah
 
-with
+## With Love From The Family
 
-**Raza**
-
-Join us as we celebrate their special day filled with love, happiness and blessings.
-
-The design includes the verse excerpt about affection and mercy in marriage. [Surah Ar-Rum (30:21)](https://quran.com/ar-rum/21)
-
-## Schedule of events
-
-Friday, 19 March 2027
-
-- 8:00 PM – Arrival of Guests
-- 9:00 PM – Dinner
-- 10:00 PM – Rukhsati
-
-## Review
-
-Check the event information, mobile and desktop layouts, envelope and scratch interactions, Maps and contact links, Pakistan-time calendar details, and matching print and share versions. Use initial capitals for both names.
+Family members, brothers and sisters: names to be confirmed.

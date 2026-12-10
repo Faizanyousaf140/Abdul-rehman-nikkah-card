@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { coupleNames, invitation } from "../invitation";
+import { ceremonyDate, fullCoupleNames, pageTitle, siteOrigin } from "../invitation";
 import "@fontsource-variable/inter";
 import "@fontsource/noto-naskh-arabic/arabic-500.css";
 import "./globals.css";
@@ -15,12 +15,10 @@ const displayFont = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const vercelHost = process.env.VERCEL_ENV === "preview"
-  ? process.env.VERCEL_URL
-  : process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-const metadataBase = new URL(process.env.INVITATION_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000"));
-const title = `${invitation.title} | ${coupleNames}`;
-const description = `Join ${coupleNames} for their ${invitation.ceremony.label}.`;
+// The page, canonical and preview addresses all use the single domain set in invitation.ts.
+const metadataBase = new URL(siteOrigin() ?? "http://localhost:3000");
+const title = pageTitle;
+const description = `Join us for the Nikkah of ${fullCoupleNames} on ${ceremonyDate?.full ?? "the confirmed date"}.`;
 
 export const viewport: Viewport = { themeColor: "#fcf5e9", viewportFit: "cover" };
 
@@ -34,6 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
+    siteName: "Nikkah Invitation",
     type: "website",
     locale: "en_PK",
     url: "/",

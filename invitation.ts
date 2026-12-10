@@ -1,7 +1,41 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Fill in every value in square brackets before sharing the invitation.
+// Run `npm run check:ready` to list anything still missing.
+// ─────────────────────────────────────────────────────────────────────────────
+const details = {
+  /** Full names, used in the invitation line: "Dr. Abdulrehman Shakeel with Khadija Mouzam". */
+  groom: "Dr. Abdulrehman Shakeel",
+  bride: "Khadija Mouzam",
+  /** Short names, used on the cover, headings, countdown, calendar and link preview. */
+  groomShort: "Abdulrehman",
+  brideShort: "Khadija",
+  relation: "grandson and son",
+  city: "[CITY]",
+  mapsUrl: "[GOOGLE MAPS LINK]",
+  contactName: "[CONTACT NAME]",
+  contactPhone: "[PHONE NUMBER]",
+  /** Pakistan time, 24-hour HH:MM, e.g. "17:00". Used as the calendar end time. */
+  endTime: "[END TIME]",
+  /** The only web address used anywhere (page, canonical and preview image). */
+  siteUrl: "https://dr-abdul-rehman-nikkah-card.vercel.app",
+  /** "With Love From The Family" section at the end of the card. One name per entry. */
+  family: {
+    members: ["[FAMILY MEMBER NAMES]"],
+    brothers: ["[BROTHERS' NAMES]"],
+    sisters: ["[SISTERS' NAMES]"],
+  },
+  /** Scroll animations stay off until approved ("go"). */
+  animations: false,
+};
+
+const firstLetter = (name: string) => name.match(/\p{L}/u)?.[0]?.toUpperCase() ?? "";
+
 const couple = {
-  groom: "Raza",
-  bride: "Zunaira",
-  initials: ["R", "Z"] as const,
+  groom: details.groom,
+  bride: details.bride,
+  groomShort: details.groomShort,
+  brideShort: details.brideShort,
+  initials: [firstLetter(details.groomShort), firstLetter(details.brideShort)] as const,
 };
 
 type Ceremony = {
@@ -9,8 +43,12 @@ type Ceremony = {
   date: string | null;
   time: string | null;
   endTime: string | null;
+  /** Exact start instant, used by the countdown for every guest worldwide. */
+  startsAt: string;
   timezone: string;
   venueName: string | null;
+  city: string;
+  addressLines: string[];
   fullAddress: string | null;
   mapsUrl: string | null;
 };
@@ -43,21 +81,27 @@ type Nasheed = {
   sources: readonly string[];
 };
 
+const isMissing = (value: string) => !value.trim() || /\[[^\]]*\]/.test(value);
+// A detail still in [brackets] is left out of the page instead of being shown to guests.
+const addressLines = ["Hakeem House", "Umer Street #7, 208 Chak Road", ["Kashmir Pul", "Canal Road", details.city].filter((part) => !isMissing(part)).join(", ")];
+
 const ceremony: Ceremony = {
-  label: "Baraat & Nikah Celebration",
-  date: "2027-03-19",
-  time: "20:00",
-  endTime: "22:00",
+  label: "Nikkah",
+  date: "2026-12-25",
+  time: "15:00",
+  endTime: details.endTime,
+  startsAt: "2026-12-25T15:00:00+05:00",
   timezone: "Asia/Karachi",
-  venueName: "Kareem Palace Marquee",
-  fullAddress: "Satyana Road, Faisalabad",
-  mapsUrl: "https://maps.app.goo.gl/oG5Jc3ttTyqJJHWFA?g_st=iw",
+  venueName: addressLines[0],
+  city: details.city,
+  addressLines: addressLines.slice(1),
+  fullAddress: addressLines.slice(1).join(", "),
+  mapsUrl: details.mapsUrl,
 };
 
 const schedule: ScheduleEvent[] = [
-  { id: "arrival", label: "Arrival of Guests", time: ceremony.time },
-  { id: "dinner", label: "Dinner", time: "21:00" },
-  { id: "rukhsati", label: "Rukhsati", time: ceremony.endTime },
+  { id: "nikkah", label: "Nikkah", time: "15:00" },
+  { id: "lunch", label: "Lunch", time: "15:30" },
 ];
 
 const rsvp: Rsvp = {
@@ -68,28 +112,41 @@ const rsvp: Rsvp = {
 };
 
 export const invitation = {
+  siteUrl: details.siteUrl,
   couple,
-  hosts: "Mr. & Mrs. Muhammad Tanveer",
-  title: "Baraat Invitation",
-  bismillah: "BISMILLAHIR RAHMANIR RAHEEM",
+  animations: details.animations,
+  hosts: ["Mrs. Hakeem M. Aslam Shams", "Mr. & Mrs. Muhammad Shakeel Qaiser (Advocate)"],
+  title: "Nikkah Invitation",
+  tagline: "Two hearts, one journey, written by Allah",
+  bismillah: "Bismillahir Rahmanir Raheem",
   verse: {
-    arabic: "وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً",
+    arabic: "وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً",
     translation: "And He placed between you affection and mercy.",
     reference: "Surah Ar-Rum (30:21)",
   },
   blessing: "With the blessings of Almighty Allah,",
-  message: "cordially invite you to celebrate the Marriage Ceremony of their beloved daughter",
+  message: `cordially invite you to the Nikkah ceremony of their beloved ${details.relation}`,
   namesJoiner: "with",
-  personalMessage: "Join us for a celebration filled with love, happiness, and blessings.",
+  personalMessage: "Join us for a day filled with love, happiness and blessings.",
+  closing: "Hope to see you there, Insha'Allah",
+  family: {
+    title: "With Love From The Family",
+    groups: [
+      { label: "Family Members", names: details.family.members },
+      { label: "Brothers", names: details.family.brothers },
+      { label: "Sisters", names: details.family.sisters },
+    ].map((group) => ({ ...group, names: group.names.filter((name) => !isMissing(name)) })),
+  },
   contact: {
     label: "For further information, please contact:",
-    phone: "0300-7281820",
-    name: "Muhammad Tanveer",
+    phone: details.contactPhone,
+    name: details.contactName,
   },
   ceremony,
   schedule,
-  scheduleTitle: "Schedule of Events",
+  scheduleTitle: "Schedule",
   scheduleNote: "The schedule times will be shared once confirmed.",
+  venueTitle: "Venue",
   certificate: {
     arabicLine: null as string | null,
     time: "Time", venue: "Venue",
@@ -98,21 +155,23 @@ export const invitation = {
     label: "Scratch to reveal the date",
     keyboardLabel: "Show date",
     pending: "The date will be shared once confirmed.",
-    countdownToday: "Today, InshaAllah",
-    countdown: "{days} days to go",
+  },
+  countdown: {
+    units: { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" },
+    done: "Today is the day",
+    label: `Until the Nikkah of ${details.groomShort} & ${details.brideShort}`,
   },
   location: {
     directions: "View Location",
-    pending: "The venue and directions will be shared once confirmed.",
+    pending: "The location link will be shared soon.",
   },
-  openLabel: "Open invitation",
-  scrollLabel: "Read the invitation",
+  openLabel: "Tap to open",
   nasheed: {
     title: "Wedding",
     artist: "Muhammad Al Muqit",
-    sources: ["/audio/wedding-nasheed.m4a", "/audio/wedding-nasheed.mp3"],
+    sources: ["/audio/nasheed.mp3"],
   } as Nasheed | null,
-  soundLabels: { play: "Play nasheed", mute: "Mute nasheed" },
+  soundLabels: { play: "Play music", mute: "Mute music" },
   greeting: "Dear {name} & Family",
   urdu: null as UrduCopy | null,
   rsvp,
@@ -130,7 +189,25 @@ export const invitation = {
   },
 };
 
-export const coupleNames = `${couple.groom} & ${couple.bride}`;
+/** Short names: "Abdulrehman & Khadija". */
+export const coupleNames = `${couple.groomShort} & ${couple.brideShort}`;
+/** Full names: "Dr. Abdulrehman Shakeel and Khadija Mouzam". */
+export const fullCoupleNames = `${couple.groom} and ${couple.bride}`;
+export const pageTitle = `${coupleNames} | ${invitation.title}`;
+
+/** True when a value still contains a [PLACEHOLDER]. */
+export const isPlaceholder = (value: string | null | undefined) => !value?.trim() || /\[[^\]]*\]/.test(value);
+
+/** The configured https origin, or null while it is still a placeholder. */
+export function siteOrigin(value = invitation.siteUrl) {
+  if (isPlaceholder(value)) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
 
 export function formatCeremonyDate(value: string | null) {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
@@ -151,7 +228,7 @@ export function formatCeremonyDate(value: string | null) {
 
   return {
     iso: value,
-    full: formatter.format(date),
+    full: `${parts.weekday}, ${parts.day} ${parts.month} ${parts.year}`,
     weekday: parts.weekday,
     day: parts.day,
     month: parts.month,
@@ -176,13 +253,20 @@ export function daysUntil(date: string, now: Date, timezone = ceremony.timezone)
   return (Date.parse(date) - today) / 86_400_000;
 }
 
+export function telHref(phone: string) {
+  if (isPlaceholder(phone)) return null;
+  const digits = phone.replace(/[^\d+]/g, "").replace(/^0/, "+92");
+  return digits.replace(/\D/g, "").length >= 7 ? `tel:${digits}` : null;
+}
+
 export function validatedMapsUrl(value: string | null) {
-  if (!value) return null;
+  if (!value || isPlaceholder(value)) return null;
   try {
     const url = new URL(value);
     const isGoogleMaps = url.hostname === "maps.app.goo.gl"
       || url.hostname === "maps.google.com"
-      || (url.hostname === "www.google.com" && /^\/maps(?:\/|$)/.test(url.pathname));
+      || (url.hostname === "goo.gl" && url.pathname.startsWith("/maps"))
+      || (["www.google.com", "google.com"].includes(url.hostname) && /^\/maps(?:\/|$)/.test(url.pathname));
     return url.protocol === "https:" && isGoogleMaps && !url.username && !url.password ? url.href : null;
   } catch {
     return null;

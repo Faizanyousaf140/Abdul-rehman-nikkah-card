@@ -1,42 +1,42 @@
-import { daysUntil, formatCeremonyDate, formatLocalTime, invitation, validatedMapsUrl } from "../invitation.ts";
+import { formatCeremonyDate, formatLocalTime, invitation, isPlaceholder, siteOrigin, telHref, validatedMapsUrl } from "../invitation.ts";
 
-const { ceremony, schedule, contact, rsvp, bismillah, certificate, urdu, nasheed, guestMessageTemplate } = invitation;
-const filled = (value) => Boolean(value?.trim() && !/^\[.*\]$/.test(value.trim()));
+const { ceremony, schedule, contact, couple, message, family, rsvp, nasheed, guestMessageTemplate } = invitation;
+const filled = (value) => !isPlaceholder(value);
 const checks = [
-  ["Confirmed event date (YYYY-MM-DD)", formatCeremonyDate(ceremony.date), true],
-  ["Confirmed event start time (HH:MM)", formatLocalTime(ceremony.time), true],
-  ["Confirmed end time after the start (HH:MM)", formatLocalTime(ceremony.endTime) && ceremony.endTime > ceremony.time, true],
+  ["Groom name", filled(couple.groom) && filled(couple.groomShort), true],
+  ["Bride name", filled(couple.bride) && filled(couple.brideShort), true],
+  ["Relation (son / daughter / grandson / granddaughter)", filled(message), true],
+  ["Real web address (https://...)", siteOrigin(), true],
+  ["Event date (YYYY-MM-DD)", formatCeremonyDate(ceremony.date), true],
+  ["Start time (HH:MM)", formatLocalTime(ceremony.time), true],
+  ["End time after the start (HH:MM, Pakistan time)", formatLocalTime(ceremony.endTime) && ceremony.endTime > ceremony.time, true],
+  ["Countdown start instant", Number.isFinite(Date.parse(ceremony.startsAt)), true],
   ["Venue name", filled(ceremony.venueName), true],
-  ["Full venue address", filled(ceremony.fullAddress), true],
+  ["City in the venue address", filled(ceremony.city), true],
   ["Google Maps link", validatedMapsUrl(ceremony.mapsUrl), true],
   ["Contact name", filled(contact.name), true],
-  ["Pakistani mobile contact number", /^03\d{9}$/.test(contact.phone.replace(/\D/g, "")), true],
+  ["Contact phone number", telHref(contact.phone), true],
   ...schedule.map(({ label, time }) => [label + " time", formatLocalTime(time), true]),
+  ...family.groups.map(({ label, names }) => ["Family section: " + label, names.length > 0 && names.every(filled), true]),
   ["RSVP WhatsApp number", /^92\d{10}$/.test(rsvp.whatsappNumber ?? ""), false],
-  ["RSVP deadline", formatCeremonyDate(rsvp.deadlineDate), false],
-  ["Approved RSVP message", filled(rsvp.messageTemplate), false],
-  ["Approved guest-message template", filled(guestMessageTemplate), false],
-  ["Approved Bismillah text", filled(bismillah), false],
-  ["Approved certificate Arabic line", filled(certificate.arabicLine), false],
-  ["Approved Urdu invitation copy", urdu && Object.values(urdu).some(Boolean), false],
-  ["Approved nasheed and artist details", nasheed?.sources.length && filled(nasheed.artist), false],
+  ["Approved RSVP message", rsvp.messageTemplate && filled(rsvp.messageTemplate), false],
+  ["Approved guest-message template", guestMessageTemplate && filled(guestMessageTemplate), false],
+  ["Music file and artist details", nasheed?.sources.length && filled(nasheed.artist), false],
 ];
 
 const pending = checks.filter(([, value]) => !value);
 if (pending.length) {
   console.log("Pending invitation details");
-  for (const [label, , required] of pending) {
-    console.log("- " + label + (required ? " (required)" : " (optional)"));
-  }
+  for (const [label, , required] of pending) console.log("- " + label + (required ? " (required)" : " (optional)"));
 } else {
   console.log("Every listed invitation detail is configured.");
 }
-
 if (pending.length && !pending.some(([, , required]) => required)) console.log("All required invitation details are configured.");
 
-if (formatCeremonyDate(ceremony.date)) {
-  const count = daysUntil(ceremony.date, new Date());
-  if (count < 0) console.warn("The event date has passed in " + ceremony.timezone + ".");
-  else if (count < 7) console.warn("The event is fewer than seven days away in " + ceremony.timezone + ".");
+const start = Date.parse(ceremony.startsAt);
+if (Number.isFinite(start)) {
+  const days = (start - Date.now()) / 86_400_000;
+  if (days < 0) console.warn("The Nikkah start time has passed.");
+  else if (days < 7) console.warn("The Nikkah is fewer than seven days away.");
 }
 if (pending.some(([, , required]) => required)) process.exitCode = 1;

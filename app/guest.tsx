@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Line } from "./motion";
 
 const emptySearch = () => "";
 const currentSearch = () => window.location.search;
@@ -27,9 +28,9 @@ export function GuestGreeting({ english, urdu }: { english: string; urdu?: strin
   const [start, end] = (translation || english).split("{name}");
   const nameLanguage = /\p{Script=Arabic}/u.test(guest.name) ? "ur" : undefined;
   return (
-    <p className="guest-greeting" lang={translation ? "ur" : undefined} dir={translation ? "rtl" : undefined}>
+    <Line as="p" className="guest-greeting" lang={translation ? "ur" : undefined} dir={translation ? "rtl" : undefined}>
       {start}<bdi dir="auto" lang={nameLanguage}>{guest.name}</bdi>{end}
-    </p>
+    </Line>
   );
 }
 

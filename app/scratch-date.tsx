@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { daysUntil } from "../invitation";
 
 const width = 960;
 const height = 270;
@@ -67,17 +66,15 @@ type ScratchDateProps = {
   children: ReactNode;
   label: string;
   keyboardLabel: string;
-  countdown: { date: string; today: string; template: string; timezone: string } | null;
 };
 
-export default function ScratchDate({ children, label, keyboardLabel, countdown }: ScratchDateProps) {
+export default function ScratchDate({ children, label, keyboardLabel }: ScratchDateProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contextRef = useRef<CanvasRenderingContext2D | null>(null);
   const dateRef = useRef<HTMLDivElement>(null);
   const strokeRef = useRef<Stroke | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const [countdownText, setCountdownText] = useState("");
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -91,20 +88,6 @@ export default function ScratchDate({ children, label, keyboardLabel, countdown 
     visible.observe(panel);
     return () => visible.disconnect();
   }, [label]);
-
-  useEffect(() => {
-    if (!countdown) return;
-    const update = () => {
-      const days = daysUntil(countdown.date, new Date(), countdown.timezone);
-      setCountdownText(days === 0 ? countdown.today : days > 0 ? countdown.template.replace("{days}", String(days)) : "");
-    };
-    const start = window.setTimeout(update, 0);
-    const timer = window.setInterval(update, 60_000);
-    return () => {
-      window.clearTimeout(start);
-      window.clearInterval(timer);
-    };
-  }, [countdown]);
 
   function startScratch(event: PointerEvent<HTMLCanvasElement>) {
     if (strokeRef.current || event.button !== 0) return;
@@ -184,7 +167,6 @@ export default function ScratchDate({ children, label, keyboardLabel, countdown 
           {keyboardLabel}
         </button>
       )}
-      {countdownText && <p className="details-note countdown">{countdownText}</p>}
     </div>
   );
 }

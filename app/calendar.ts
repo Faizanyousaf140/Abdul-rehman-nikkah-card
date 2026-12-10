@@ -36,8 +36,8 @@ export function calendarStart({ date, time, timezone }: CalendarDetails) {
 export function calendarFile(details: CalendarDetails, now = new Date()) {
   const end = details.endTime && calendarStart({ ...details, time: details.endTime });
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Baraat Invitation//EN", "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT", "UID:baraat-" + details.date + "@nikkah-card-ten.vercel.app",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nikkah Invitation//EN", "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT", "UID:nikkah-" + details.date + "-" + details.time.replace(":", "") + "@invitation",
     "DTSTAMP:" + calendarTimestamp(now), "DTSTART:" + calendarStart(details),
     ...(end ? ["DTEND:" + end] : []),
     "SUMMARY:" + escaped(details.title), "LOCATION:" + escaped(details.location),

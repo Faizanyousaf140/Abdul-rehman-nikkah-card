@@ -1,8 +1,6 @@
-# Baraat invitation
+# Nikkah invitation
 
-A mobile-first Baraat and Nikah invitation for Raza and Zunaira. The R & Z seal opens the envelope and takes guests to the verse, date, venue, schedule, and contact details. Guests can also scroll directly to the invitation. **Show date** is available alongside the scratch panel, and the printed card displays the date directly.
-
-Opening the envelope starts a gentle recording of the closing blessings from Muhammad Al Muqit's *Wedding*. The 38-second nasheed fades in and has a mute control. Its AAC and MP3 sources are configured in `invitation.nasheed`.
+A mobile-first Nikkah invitation website in ivory and gold with rose corners. Guests see a **Tap to open** cover first. Tapping it starts the nasheed (`public/audio/nasheed.mp3`, Muhammad Al Muqit's *Wedding*) with a 2-second fade-in, opens the cover, and reveals the invitation: names, verse, invitation text, the scratch-to-reveal date, a live countdown, the schedule, the venue, contact and calendar buttons, the closing line, and the "With Love From The Family" section.
 
 ## Run locally
 
@@ -17,20 +15,23 @@ Open `http://localhost:3000`. Use `npm run build` and `npm start` to preview the
 
 ## Edit the invitation
 
-All guest-facing invitation details are in [`invitation.ts`](invitation.ts). The website and link preview read from this file.
+Every guest-facing detail lives in [`invitation.ts`](invitation.ts). Values still waiting to be filled in are written in square brackets, such as `[CITY]`, in the `details` block at the top of that file. Run `npm run check:ready` to list anything still missing.
 
-- The date is **Friday, 19 March 2027**. Set dates in `ceremony.date` as `YYYY-MM-DD`.
-- Enter times as 24-hour `HH:MM`. `ceremony.time` sets guest arrival and `ceremony.endTime` sets Rukhsati. Update Dinner in `schedule`. The card displays 12-hour times, and the calendar entries use Pakistan time.
-- Update the venue and address in `ceremony.venueName` and `ceremony.fullAddress`, and the Google Maps link in `ceremony.mapsUrl`. The contact name and phone in `invitation.contact` appear in the card and print export.
-- RSVP needs the supplied WhatsApp number and approved message template. Add an optional deadline as `YYYY-MM-DD`. Supported template fields are `{name}` and `{date}`.
-- Approved Bismillah, certificate Arabic, and Urdu copy have separate fields. The Urdu fields appear with `?lang=ur`; the remaining copy stays in English.
-- Use **Print or save as PDF** for an A4 copy of the same card. The [Baraat PDF](exports/baraat-invitation.pdf) is also available in the project. Enable background graphics and turn off the browser’s headers and footers.
+- **Date and times:** Friday, 25 December 2026. Nikkah at 3:00 PM and Lunch at 3:30 PM, Pakistan time. `details.endTime` (24-hour `HH:MM`) sets the calendar end time.
+- **Venue:** Hakeem House, Umer Street #7, 208 Chak Road, Kashmir Pul, Canal Road. Set `details.city` and `details.mapsUrl`, which must be a Google Maps link.
+- **Contact:** `details.contactName` and `details.contactPhone`. The phone number becomes a tap-to-call link.
+- **Family section:** `details.family` lists family members, brothers and sisters, one name per entry.
+- **Web address:** `details.siteUrl` (https://dr-abdul-rehman-nikkah-card.vercel.app) sets the page address, the canonical address and the link-preview image address. No other domain is used.
+- **Animations:** `details.animations` turns the scroll animations on or off.
+- Use **Print or save as PDF** for an A4 copy. Enable background graphics and turn off the browser's headers and footers.
 
 ## Sending the cards
 
-Add a guest name with `?to=Uncle%20Imran`. The browser formats the greeting, and the link preview uses the couple’s names.
+Add a guest name with `?to=Uncle%20Imran`. The page then shows a personal greeting, and the link preview uses the couple's names.
 
-For a local batch, create `guests.csv` with `name,phone,lang` columns, where `lang` is optional. Set `INVITATION_URL` to the public origin. Set the family-approved `guestMessageTemplate` in the configuration or pass it with `INVITATION_MESSAGE_TEMPLATE`. Include `{link}` and optionally `{name}`. Run `npm run make:links` to write `guests-output.csv` and print the results. Both default CSV paths are ignored by Git.
+For a local batch, create `guests.csv` with `name,phone,lang` columns, where `lang` is optional. The links use the web address from `details.siteUrl`. Set the family-approved `guestMessageTemplate` in the configuration or pass it with `INVITATION_MESSAGE_TEMPLATE`. Include `{link}` and optionally `{name}`. Run `npm run make:links` to write `guests-output.csv` and print the results. Both default CSV paths are ignored by Git.
+
+WhatsApp may keep an old link preview in its cache. To force a fresh preview, share the URL with a new query parameter such as `?v=2`.
 
 ## Checks
 
@@ -41,13 +42,7 @@ npm run build
 npm run check:ready
 ```
 
-`check:ready` validates the date, time range, venue, Maps link, schedule, and contact. See [QA.md](QA.md) for browser checks.
-
-## Vercel deployment
-
-The GitHub repository deploys to the **wedding-invitation-from-tanveer** Vercel project with the **Next.js** preset. The production `INVITATION_URL` sets the public origin used by the canonical URL and share image. [Production invitation](https://wedding-invitation-from-tanveer.vercel.app/)
-
-WhatsApp may keep a previous link preview in its cache. For a revised preview, try sharing the URL with a new query parameter such as `?v=2`. The preview is shared across personalized guest links.
+See [QA.md](QA.md) for the phone test checklist.
 
 ## Artwork
 

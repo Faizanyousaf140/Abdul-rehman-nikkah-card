@@ -9,7 +9,7 @@ const details = {
   /** Short names, used on the cover, headings, countdown, calendar and link preview. */
   groomShort: "Abdulrehman",
   brideShort: "Khadija",
-  city: "[CITY]",
+  city: "Faisalabad",
   mapsUrl: "[GOOGLE MAPS LINK]",
   contactName: "[CONTACT NAME]",
   contactPhone: "[PHONE NUMBER]",

@@ -274,7 +274,7 @@ export function Envelope({ children }: { children: ReactNode }) {
       <div className="envelope-body" aria-hidden="true">
         <span className="envelope-back" />
         <span className="envelope-pocket" />
-        <motion.span className="envelope-flap" data-motion variants={flapOpen} />
+        <motion.span className="envelope-flap" data-motion variants={flapOpen} style={{ transformPerspective: 900 }} />
       </div>
     </motion.div>
   );

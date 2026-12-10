@@ -300,17 +300,18 @@ span.line-mask, span > .line-mask { display: block; }
 }
 
 /* ── Envelope holding the verse ───────────────────────────────────── */
-.envelope { position: relative; width: min(100%, 26rem); margin-top: 0.4rem; padding-bottom: 2.2rem; }
+/* Stacking, back to front: envelope back, flap (once open), letter, front pocket, flap (while closed). */
+.envelope { position: relative; isolation: isolate; width: min(100%, 26rem); margin-top: 0.4rem; padding-bottom: 2.2rem; }
 .envelope-letter {
   position: relative;
   z-index: 2;
   margin-inline: 1.1rem;
   border: 1px solid #e3cfab;
-  padding: 1.6rem 1.1rem 5.4rem;
+  padding: 1.6rem 1.1rem 9rem;
   background: radial-gradient(ellipse at 50% 20%, #fff, #fffaf1 80%);
   box-shadow: 0 0.3rem 1rem #6c462d1c;
 }
-.envelope-body { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 8.5rem; perspective: 60rem; }
+.envelope-body { position: absolute; right: 0; bottom: 0; left: 0; height: 8.5rem; }
 .envelope-back, .envelope-pocket, .envelope-flap { position: absolute; display: block; }
 .envelope-back { z-index: 0; inset: 0; border-radius: 0.3rem; background: linear-gradient(#e3cba3, #ecdbbb); }
 .envelope-pocket {

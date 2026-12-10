@@ -13,16 +13,15 @@ const details = {
   mapsUrl: "[GOOGLE MAPS LINK]",
   contactName: "[CONTACT NAME]",
   contactPhone: "[PHONE NUMBER]",
-  /** Optional. Pakistan time, 24-hour HH:MM, e.g. "17:00". Leave empty for no calendar end time. */
-  endTime: "",
+  /** Pakistan time, 24-hour HH:MM, e.g. "17:00". Used as the calendar end time. */
+  endTime: "[END TIME]",
   /** The only web address used anywhere (page, canonical and preview image). */
   siteUrl: "https://dr-abdul-rehman-nikkah-card.vercel.app",
-  /** Optional "With Love From The Family" section at the end of the card. One name per entry.
-   *  Groups left empty are not shown; with all three empty the whole section is hidden. */
+  /** "With Love From The Family" section at the end of the card. One name per entry. */
   family: {
-    members: [] as string[],
-    brothers: [] as string[],
-    sisters: [] as string[],
+    members: ["[FAMILY MEMBER NAMES]"],
+    brothers: ["[BROTHERS' NAMES]"],
+    sisters: ["[SISTERS' NAMES]"],
   },
   /** Scroll animations stay off until approved ("go"). */
   animations: true,

@@ -8,7 +8,7 @@ Create a Nikkah invitation website using the existing ivory and gold paper, wine
 |---|---|
 | Invitation heading | Nikkah Invitation |
 | Event | Nikkah |
-| Couple | Dr. Abdulrehman Shakeel and Khadija Mouzam (short: Abdulrehman & Khadija) |
+| Couple | Dr. AbdulRehman Shakeel and Khadija Mouzam (short: AbdulRehman & Khadija) |
 | Date | Friday, 25 December 2026 |
 | Schedule | 3:00 PM Nikkah, 3:30 PM Lunch (Pakistan time) |
 | Venue | Hakeem House, Umer Street #7, 208 Chak Road, Kashmir Pul, Canal Road, [CITY] |
@@ -28,7 +28,7 @@ cordially invites you to the Nikkah ceremony of her beloved grandson
 **Mr. & Mrs. Muhammad Shakeel Qaiser (Advocate)**
 cordially invite you to the Nikkah ceremony of their beloved son
 
-**Dr. Abdulrehman Shakeel** with **Khadija Mouzam**
+**Dr. AbdulRehman Shakeel** with **Khadija Mouzam**
 
 Join us for a day filled with love, happiness and blessings.
 

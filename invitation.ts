@@ -3,11 +3,11 @@
 // Run `npm run check:ready` to list anything still missing.
 // ─────────────────────────────────────────────────────────────────────────────
 const details = {
-  /** Full names, used in the invitation line: "Dr. Abdulrehman Shakeel with Khadija Mouzam". */
-  groom: "Dr. Abdulrehman Shakeel",
+  /** Full names, used in the invitation line: "Dr. AbdulRehman Shakeel with Khadija Mouzam". */
+  groom: "Dr. AbdulRehman Shakeel",
   bride: "Khadija Mouzam",
   /** Short names, used on the cover, headings, countdown, calendar and link preview. */
-  groomShort: "Abdulrehman",
+  groomShort: "AbdulRehman",
   brideShort: "Khadija",
   city: "Faisalabad",
   mapsUrl: "[GOOGLE MAPS LINK]",
@@ -195,9 +195,9 @@ export const invitation = {
   },
 };
 
-/** Short names: "Abdulrehman & Khadija". */
+/** Short names: "AbdulRehman & Khadija". */
 export const coupleNames = `${couple.groomShort} & ${couple.brideShort}`;
-/** Full names: "Dr. Abdulrehman Shakeel and Khadija Mouzam". */
+/** Full names: "Dr. AbdulRehman Shakeel and Khadija Mouzam". */
 export const fullCoupleNames = `${couple.groom} and ${couple.bride}`;
 export const pageTitle = `${coupleNames} | ${invitation.title}`;
 

@@ -98,7 +98,7 @@ html:has(.cover) { overflow: hidden; overscroll-behavior: none; }
 }
 .cover-names span { display: block; }
 .cover-names .cover-ampersand { margin-block: 0.15rem; color: var(--gold-ink); font-size: 0.6em; font-style: italic; font-weight: 500; letter-spacing: normal; }
-.cover-date { margin-top: 1rem; color: var(--gold-ink); font: 600 1.15rem / 1.3 var(--font-display); }
+.cover-date { margin-top: 1rem; color: var(--gold-ink); font: 600 clamp(1.35rem, 5.6vw, 1.6rem) / 1.3 var(--font-display); text-wrap: balance; }
 .cover-button {
   min-height: 3rem;
   margin-top: 1.6rem;
@@ -225,7 +225,7 @@ span.line-mask, span > .line-mask { display: block; }
 .hero-backdrop picture, .hero-backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-backdrop::after { position: absolute; inset: 0; background: linear-gradient(#fffaf05c, #fbf1df40 60%, var(--backdrop)); content: ""; }
 .hero-inner { display: grid; justify-items: center; gap: 0.3rem; max-width: 40rem; }
-.hero-date { margin-top: 1.1rem; color: var(--wine); font: 600 clamp(1.15rem, 4.6vw, 1.45rem) / 1.3 var(--font-display); letter-spacing: 0.04em; }
+.hero-date { margin-top: 1.2rem; color: var(--wine); font: 600 clamp(1.55rem, 6.6vw, 2.2rem) / 1.25 var(--font-display); letter-spacing: 0.03em; text-wrap: balance; }
 .scroll-cue {
   margin-top: clamp(2.2rem, 9svh, 4.5rem);
   color: var(--gold-ink);

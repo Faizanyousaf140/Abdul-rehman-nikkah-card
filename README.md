@@ -17,10 +17,10 @@ Open `http://localhost:3000`. Use `npm run build` and `npm start` to preview the
 
 Every guest-facing detail lives in [`invitation.ts`](invitation.ts). Values still waiting to be filled in are written in square brackets, such as `[CITY]`, in the `details` block at the top of that file. Run `npm run check:ready` to list anything still missing.
 
-- **Date and times:** Friday, 25 December 2026. Nikkah at 3:00 PM and Lunch at 3:30 PM, Pakistan time. `details.endTime` (24-hour `HH:MM`) sets the calendar end time.
+- **Date and times:** Friday, 25 December 2026. Nikkah at 3:00 PM and Lunch at 3:30 PM, Pakistan time. `details.endTime` (24-hour `HH:MM`) is optional; it is empty, so the calendar entry has no end time.
 - **Venue:** Hakeem House, Umer Street #7, 208 Chak Road, Kashmir Pul, Canal Road. Set `details.city` and `details.mapsUrl`, which must be a Google Maps link.
 - **Contact:** `details.contactName` and `details.contactPhone`. The phone number becomes a tap-to-call link.
-- **Family section:** `details.family` lists family members, brothers and sisters, one name per entry.
+- **Family section (optional):** `details.family` lists family members, brothers and sisters, one name per entry. Empty groups are hidden, and the section is hidden when all three are empty.
 - **Web address:** `details.siteUrl` (https://dr-abdul-rehman-nikkah-card.vercel.app) sets the page address, the canonical address and the link-preview image address. No other domain is used.
 - **Animations:** `details.animations` turns the scroll animations on or off.
 - Use **Print or save as PDF** for an A4 copy. Enable background graphics and turn off the browser's headers and footers.

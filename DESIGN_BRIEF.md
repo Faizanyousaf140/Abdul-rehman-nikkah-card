@@ -36,4 +36,4 @@ Hope to see you there, Insha'Allah
 
 ## With Love From The Family
 
-Family members, brothers and sisters: names to be confirmed.
+Optional. Family members, brothers and sisters are shown only if names are added; the section is hidden until then.

@@ -403,7 +403,7 @@ span.line-mask, span > .line-mask { display: block; }
 .scratch-date { display: grid; justify-items: center; }
 .scratch-hint { color: var(--muted); font-size: 1rem; }
 .scratch-tiles { display: grid; width: min(100%, 22rem); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 3cqi, 0.9rem); margin-top: 0.9rem; }
-.scratch-tile { display: grid; justify-items: center; gap: 0.45rem; }
+.scratch-tile { display: grid; justify-items: center; gap: 0.45rem; -webkit-user-select: none; user-select: none; }
 .scratch-tile-face {
   position: relative;
   display: grid;
@@ -422,7 +422,7 @@ span.line-mask, span > .line-mask { display: block; }
 .scratch-tile-caption { color: var(--gold-ink); font-size: 0.875rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; }
 .scratch-coating { position: absolute; inset: 0; transition: opacity 500ms ease, visibility 0s 500ms; }
 .scratch-tile[data-revealed="true"] .scratch-coating { visibility: hidden; opacity: 0; pointer-events: none; }
-.scratch-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.scratch-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .scratch-canvas:active { cursor: grabbing; }
 .scratch-canvas:not([data-painted]) { background: linear-gradient(45deg, #c59c62, #f4deb2 55%, #d0a66c); }
 .scratch-tile[data-fallback] .scratch-coating { display: none; }

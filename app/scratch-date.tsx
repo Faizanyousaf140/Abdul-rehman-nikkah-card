@@ -5,10 +5,18 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "
 // Each tile is a small gold-foil canvas the guest scratches away with a finger.
 const width = 360;
 const height = 400;
-const brushSize = 70;
-const revealThreshold = 0.5;
+// About half the tile wide, so one finger swipe clears a clear path.
+const brushRadius = 80;
+const revealThreshold = 0.45;
 
-type Stroke = { pointerId: number; x: number; y: number; moves: number };
+// Coverage is tracked on a coarse grid from the stroke geometry, so the canvas
+// never has to be read back while the guest is scratching.
+const cell = 20;
+const columns = width / cell;
+const rows = height / cell;
+
+type Point = { x: number; y: number };
+type Stroke = Point & { pointerId: number };
 
 function paintFoil(context: CanvasRenderingContext2D, label: string) {
   const foil = context.createLinearGradient(0, height, width, 0);
@@ -29,36 +37,62 @@ function paintFoil(context: CanvasRenderingContext2D, label: string) {
 }
 
 function prepareCanvas(canvas: HTMLCanvasElement, tile: HTMLElement | null, label: string) {
-  const context = canvas.getContext("2d", { willReadFrequently: true });
+  const context = canvas.getContext("2d");
   if (!context) {
     tile?.setAttribute("data-fallback", "");
     return null;
   }
   context.globalCompositeOperation = "source-over";
   paintFoil(context, label);
+  // Everything drawn from now on erases the foil with a round brush.
+  context.globalCompositeOperation = "destination-out";
+  context.fillStyle = "#000";
+  context.strokeStyle = "#000";
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  context.lineWidth = brushRadius * 2;
   canvas.dataset.painted = "";
   return context;
 }
 
-function enoughFoilRemoved(context: CanvasRenderingContext2D) {
-  const pixels = context.getImageData(0, 0, width, height).data;
-  let cleared = 0;
-  let sampled = 0;
-  for (let y = 6; y < height; y += 12) {
-    for (let x = 6; x < width; x += 12) {
-      sampled += 1;
-      if (pixels[(y * width + x) * 4 + 3] < 48) cleared += 1;
+/** Marks every grid cell whose centre the brush passed over between a and b. */
+function markCleared(cleared: Uint8Array, a: Point, b: Point) {
+  const minColumn = Math.max(0, Math.floor((Math.min(a.x, b.x) - brushRadius) / cell));
+  const maxColumn = Math.min(columns - 1, Math.floor((Math.max(a.x, b.x) + brushRadius) / cell));
+  const minRow = Math.max(0, Math.floor((Math.min(a.y, b.y) - brushRadius) / cell));
+  const maxRow = Math.min(rows - 1, Math.floor((Math.max(a.y, b.y) + brushRadius) / cell));
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const lengthSquared = dx * dx + dy * dy;
+  let newlyCleared = 0;
+  for (let row = minRow; row <= maxRow; row += 1) {
+    for (let column = minColumn; column <= maxColumn; column += 1) {
+      const index = row * columns + column;
+      if (cleared[index]) continue;
+      const cx = (column + 0.5) * cell;
+      const cy = (row + 0.5) * cell;
+      const t = lengthSquared ? Math.max(0, Math.min(1, ((cx - a.x) * dx + (cy - a.y) * dy) / lengthSquared)) : 0;
+      const ex = cx - (a.x + t * dx);
+      const ey = cy - (a.y + t * dy);
+      if (ex * ex + ey * ey <= brushRadius * brushRadius) {
+        cleared[index] = 1;
+        newlyCleared += 1;
+      }
     }
   }
-  return cleared / sampled >= revealThreshold;
+  return newlyCleared;
 }
 
-function canvasPoint(event: PointerEvent<HTMLCanvasElement>) {
+function canvasPoints(event: PointerEvent<HTMLCanvasElement>): Point[] {
   const bounds = event.currentTarget.getBoundingClientRect();
-  return {
-    x: (event.clientX - bounds.left) * width / bounds.width,
-    y: (event.clientY - bounds.top) * height / bounds.height,
-  };
+  const native = event.nativeEvent;
+  // Coalesced events give every finger position since the last frame, so fast
+  // swipes draw a smooth path instead of straight jumps.
+  const samples = typeof native.getCoalescedEvents === "function" ? native.getCoalescedEvents() : [];
+  return (samples.length ? samples : [native]).map((sample) => ({
+    x: (sample.clientX - bounds.left) * width / bounds.width,
+    y: (sample.clientY - bounds.top) * height / bounds.height,
+  }));
 }
 
 type TileProps = { children: ReactNode; caption: string; foilLabel: string; revealed: boolean; onReveal: () => void };
@@ -68,6 +102,8 @@ function ScratchTile({ children, caption, foilLabel, revealed, onReveal }: TileP
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contextRef = useRef<CanvasRenderingContext2D | null>(null);
   const strokeRef = useRef<Stroke | null>(null);
+  const clearedRef = useRef<Uint8Array | null>(null);
+  const clearedCountRef = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -80,42 +116,45 @@ function ScratchTile({ children, caption, foilLabel, revealed, onReveal }: TileP
     return () => visible.disconnect();
   }, [foilLabel]);
 
+  function erase(context: CanvasRenderingContext2D, from: Point, points: Point[]) {
+    const cleared = clearedRef.current ??= new Uint8Array(columns * rows);
+    context.beginPath();
+    context.moveTo(from.x, from.y);
+    let previous = from;
+    for (const point of points) {
+      context.lineTo(point.x, point.y);
+      clearedCountRef.current += markCleared(cleared, previous, point);
+      previous = point;
+    }
+    // A zero-length round-capped line is still drawn as a dot, so a tap clears a circle.
+    if (points.length === 1 && points[0] === from) context.lineTo(from.x + 0.01, from.y);
+    context.stroke();
+    if (!revealed && clearedCountRef.current / cleared.length >= revealThreshold) onReveal();
+    return previous;
+  }
+
   function startScratch(event: PointerEvent<HTMLCanvasElement>) {
     if (strokeRef.current || event.button !== 0) return;
     const context = contextRef.current ??= prepareCanvas(event.currentTarget, tileRef.current, foilLabel);
     if (!context) return;
-    const point = canvasPoint(event);
+    event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
-    strokeRef.current = { ...point, pointerId: event.pointerId, moves: 0 };
-    context.globalCompositeOperation = "destination-out";
-    context.fillStyle = "#000";
-    context.beginPath();
-    context.arc(point.x, point.y, brushSize / 2, 0, 2 * Math.PI);
-    context.fill();
+    const [point] = canvasPoints(event).slice(-1);
+    erase(context, point, [point]);
+    strokeRef.current = { ...point, pointerId: event.pointerId };
   }
 
   function scratch(event: PointerEvent<HTMLCanvasElement>) {
     const context = contextRef.current;
     const stroke = strokeRef.current;
     if (!context || !stroke || stroke.pointerId !== event.pointerId) return;
-    const point = canvasPoint(event);
-    context.lineCap = "round";
-    context.lineWidth = brushSize;
-    context.strokeStyle = "#000";
-    context.beginPath();
-    context.moveTo(stroke.x, stroke.y);
-    context.lineTo(point.x, point.y);
-    context.stroke();
-    const moves = stroke.moves + 1;
-    strokeRef.current = { ...point, pointerId: stroke.pointerId, moves };
-    if (moves % 5 === 0 && enoughFoilRemoved(context)) onReveal();
+    const last = erase(context, stroke, canvasPoints(event));
+    strokeRef.current = { ...last, pointerId: stroke.pointerId };
   }
 
   function finishScratch(event: PointerEvent<HTMLCanvasElement>) {
     if (strokeRef.current?.pointerId !== event.pointerId) return;
     strokeRef.current = null;
-    const context = contextRef.current;
-    if (context && enoughFoilRemoved(context)) onReveal();
   }
 
   return (

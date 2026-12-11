@@ -10,7 +10,7 @@ Create a Nikkah invitation website using the existing ivory and gold paper, wine
 | Event | Nikkah |
 | Couple | Dr. AbdulRehman Shakeel and Khadija Mouzam (short: AbdulRehman & Khadija) |
 | Date | Friday, 25 December 2026 |
-| Schedule | 3:00 PM Nikkah, 3:30 PM Lunch (Pakistan time) |
+| Schedule | 2:00 PM Nikkah, 3:00 PM Lunch (Pakistan time) |
 | Venue | Hakeem House, Umer Street #7, 208 Chak Road, Kashmir Pul, Canal Road, [CITY] |
 | Contact | [CONTACT NAME], [PHONE NUMBER] |
 

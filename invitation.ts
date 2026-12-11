@@ -87,9 +87,9 @@ const addressLines = ["Hakeem House", "Umer Street #7, 208 Chak Road", ["Kashmir
 const ceremony: Ceremony = {
   label: "Nikkah",
   date: "2026-12-25",
-  time: "15:00",
+  time: "14:00",
   endTime: details.endTime,
-  startsAt: "2026-12-25T15:00:00+05:00",
+  startsAt: "2026-12-25T14:00:00+05:00",
   timezone: "Asia/Karachi",
   venueName: addressLines[0],
   city: details.city,
@@ -99,8 +99,8 @@ const ceremony: Ceremony = {
 };
 
 const schedule: ScheduleEvent[] = [
-  { id: "nikkah", label: "Nikkah", time: "15:00" },
-  { id: "lunch", label: "Lunch", time: "15:30" },
+  { id: "nikkah", label: "Nikkah", time: "14:00" },
+  { id: "lunch", label: "Lunch", time: "15:00" },
 ];
 
 const rsvp: Rsvp = {

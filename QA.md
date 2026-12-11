@@ -14,10 +14,10 @@ Test on an iPhone (Safari and the WhatsApp in-app browser) and an Android phone 
 - [ ] Each section appears once as you scroll, and the gold progress line at the top fills up.
 - [ ] Scratching the gold panel reveals Friday, 25 December 2026. **Show date** also reveals it.
 - [ ] The countdown ticks every second and digits roll upward.
-- [ ] The schedule shows 3:00 PM Nikkah and 3:30 PM Lunch, with a gold line between them.
+- [ ] The schedule shows 2:00 PM Nikkah and 3:00 PM Lunch, with a gold line between them.
 - [ ] **View Location** opens Google Maps at the venue.
 - [ ] Tapping the phone number opens the dialler.
-- [ ] **Google Calendar** creates the event at 3:00 PM Pakistan time.
+- [ ] **Google Calendar** creates the event at 2:00 PM Pakistan time.
 - [ ] **Copy link** and **Print or save as PDF** work.
 - [ ] With Reduce Motion turned on (iPhone: Settings > Accessibility > Motion; Android: Remove animations), all text shows immediately.
 - [ ] Nothing jumps while the page loads, and the date, time and venue are easy to read.

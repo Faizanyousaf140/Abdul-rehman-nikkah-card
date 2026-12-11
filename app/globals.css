@@ -533,9 +533,7 @@ span.line-mask, span > .line-mask { display: block; }
   margin-left: 0.5rem;
   align-content: center;
   font-variant-numeric: lining-nums tabular-nums;
-  text-decoration: underline;
-  text-decoration-color: var(--gold-line);
-  text-underline-offset: 0.2em;
+  text-decoration: none;
   white-space: nowrap;
 }
 .invitation-actions { margin-top: 1.1rem; }

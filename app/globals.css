@@ -404,6 +404,9 @@ span.line-mask, span > .line-mask { display: block; }
     background: linear-gradient(115deg, #654625 6%, #835c27 40%, #744c27 68%, #593c23);
     background-clip: text;
     color: transparent;
+    /* The gold only paints inside the box; extend it so tails (the j in Khadija) are not cut off. */
+    padding-block: 0.12em 0.28em;
+    margin-block: -0.12em -0.28em;
   }
 }
 

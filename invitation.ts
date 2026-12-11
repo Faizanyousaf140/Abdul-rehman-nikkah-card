@@ -10,7 +10,7 @@ const details = {
   groomShort: "AbdulRehman",
   brideShort: "Khadija",
   city: "Faisalabad",
-  mapsUrl: "[GOOGLE MAPS LINK]",
+  mapsUrl: "https://maps.app.goo.gl/3nW1t6Aw42SaFbzT6",
   contactName: "[CONTACT NAME]",
   contactPhone: "[PHONE NUMBER]",
   /** Pakistan time, 24-hour HH:MM, e.g. "17:00". Used as the calendar end time. */

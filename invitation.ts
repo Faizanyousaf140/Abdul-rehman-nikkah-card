@@ -11,8 +11,11 @@ const details = {
   brideShort: "Khadija",
   city: "Faisalabad",
   mapsUrl: "https://maps.app.goo.gl/3nW1t6Aw42SaFbzT6",
-  contactName: "[CONTACT NAME]",
-  contactPhone: "[PHONE NUMBER]",
+  /** Shown one per line as "name  number"; each number is a tap-to-call link. */
+  contacts: [
+    { name: "M. Shakeel Qaiser (Adv)", phone: "0300-9656250" },
+    { name: "Rana Subhan Shakeel (Adv)", phone: "0302-7007047" },
+  ],
   /** Pakistan time, 24-hour HH:MM, e.g. "17:00". Used as the calendar end time. */
   endTime: "[END TIME]",
   /** The only web address used anywhere (page, canonical and preview image). */
@@ -142,8 +145,7 @@ export const invitation = {
   },
   contact: {
     label: "For further information, please contact:",
-    phone: details.contactPhone,
-    name: details.contactName,
+    people: details.contacts,
   },
   ceremony,
   schedule,

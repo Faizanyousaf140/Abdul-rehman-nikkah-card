@@ -231,7 +231,19 @@ span.line-mask, span > .line-mask { display: block; }
   color: var(--gold-ink);
   font: 400 1.9rem / 1 var(--font-script);
 }
-.scroll-cue .line-inner { display: grid; justify-items: center; gap: 0.45rem; }
+.scroll-cue-button {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  min-height: 3rem;
+  padding: 0.35rem 1.2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 .scroll-chevron { width: 0.55rem; height: 0.55rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .guest-greeting {
   max-width: 39rem;
@@ -514,6 +526,7 @@ span.line-mask, span > .line-mask { display: block; }
   color: var(--wine);
   font: 600 clamp(1.25rem, 5.15cqi, 1.75rem) / 1.25 var(--font-display);
 }
+.contact-line + .contact-line { margin-top: 0.7rem; }
 .contact-name, .contact-phone { display: inline-block; }
 .contact-phone {
   min-height: 2.75rem;

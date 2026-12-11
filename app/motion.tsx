@@ -76,6 +76,26 @@ export function Line({ children, as: Tag = "p", className, innerClassName, ...re
   );
 }
 
+/** "Scroll down" on the opening screen: tapping it glides to the first paper page. */
+export function ScrollCue({ label, target }: { label: string; target: string }) {
+  const scrollToTarget = () => {
+    // Layout position (offsetTop ignores the sheet's rise-in transform), with a little space above it.
+    const sheet = document.querySelector<HTMLElement>(target);
+    if (!sheet) return;
+    let top = 0;
+    for (let element: HTMLElement | null = sheet; element; element = element.offsetParent as HTMLElement | null) top += element.offsetTop;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, top - 24), behavior: reduce ? "auto" : "smooth" });
+  };
+  return (
+    <Line as="div" className="scroll-cue">
+      <button type="button" className="scroll-cue-button" onClick={scrollToTarget}>
+        {label}<span className="scroll-chevron" aria-hidden="true" />
+      </button>
+    </Line>
+  );
+}
+
 const sharpen: Variants = {
   hidden: { opacity: 0, filter: "blur(14px)", scale: 1.04 },
   show: { opacity: 1, filter: "blur(0px)", scale: 1, transition: { duration: 0.9, ease } },

@@ -6,7 +6,7 @@ import Countdown from "./countdown";
 import InvitationShell from "./cover";
 import { GuestGreeting } from "./guest";
 import GuestActions from "./guest-actions";
-import { ArchWindow, DrawnBorder, Envelope, GoldRule, HeroBackdrop, Line, PaperSheet, Petals, ScrollProgress, Section, ShiningNames, VerseWords } from "./motion";
+import { ArchWindow, DrawnBorder, Envelope, GoldRule, HeroBackdrop, Line, PaperSheet, Petals, ScrollCue, ScrollProgress, Section, ShiningNames, VerseWords } from "./motion";
 import ScratchDate from "./scratch-date";
 import { Ornament } from "./stationery-art";
 
@@ -34,8 +34,10 @@ export default function InvitationPage() {
     venueTitle, dateTitle, scrollCue, location, countdown, family,
   } = invitation;
   const familyGroups = family.groups.filter((group) => group.names.some((name) => name.trim()));
-  const phone = telHref(contact.phone);
-  const hasContactName = !isPlaceholder(contact.name);
+  const contacts = contact.people.flatMap(({ name, phone }) => {
+    const href = telHref(phone);
+    return !isPlaceholder(name) && href ? [{ name, phone, href }] : [];
+  });
   const mapsUrl = validatedMapsUrl(ceremony.mapsUrl);
   const deadline = formatCeremonyDate(rsvp.deadlineDate);
   const reply = rsvp.whatsappNumber && /^92\d{10}$/.test(rsvp.whatsappNumber) && rsvp.messageTemplate
@@ -60,7 +62,7 @@ export default function InvitationPage() {
               <span className="name-foil">{couple.bride}</span>
             </ShiningNames>
             {ceremonyDate && <Line as="p" className="hero-date">{ceremonyDate.full}</Line>}
-            <Line as="p" className="scroll-cue">{scrollCue}<span className="scroll-chevron" aria-hidden="true" /></Line>
+            <ScrollCue label={scrollCue} target=".sheet-verse" />
           </div>
         </Section>
 
@@ -143,13 +145,15 @@ export default function InvitationPage() {
 
           <Section className="contact" aria-label={contact.label}>
             <GoldRule />
-            {(hasContactName || phone) && (
+            {contacts.length > 0 && (
               <>
                 <Line as="p" className="invitation-copy">{contact.label}</Line>
-                <Line as="p" className="contact-line">
-                  {hasContactName && <span className="contact-name">{contact.name}</span>}{" "}
-                  {phone && <a className="contact-phone" href={phone}>{contact.phone}</a>}
-                </Line>
+                {contacts.map(({ name, phone, href }) => (
+                  <Line as="p" className="contact-line" key={href}>
+                    <span className="contact-name">{name}</span>{" "}
+                    <a className="contact-phone" href={href}>{phone}</a>
+                  </Line>
+                ))}
               </>
             )}
             <Line as="div">

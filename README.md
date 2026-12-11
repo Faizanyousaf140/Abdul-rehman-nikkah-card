@@ -19,7 +19,7 @@ Every guest-facing detail lives in [`invitation.ts`](invitation.ts). Values stil
 
 - **Date and times:** Friday, 25 December 2026. Nikkah at 2:00 PM and Lunch at 3:00 PM, Pakistan time. `details.endTime` (24-hour `HH:MM`) sets the calendar end time.
 - **Venue:** Hakeem House, Umer Street #7, 208 Chak Road, Kashmir Pul, Canal Road. Set `details.city` and `details.mapsUrl`, which must be a Google Maps link.
-- **Contact:** `details.contactName` and `details.contactPhone`. The phone number becomes a tap-to-call link.
+- **Contact:** `details.contacts`, one `{ name, phone }` per person, shown one per line. Each phone number becomes a tap-to-call link.
 - **Family section:** `details.family` lists family members, brothers and sisters, one name per entry.
 - **Web address:** `details.siteUrl` (https://dr-abdul-rehman-nikkah-card.vercel.app) sets the page address, the canonical address and the link-preview image address. No other domain is used.
 - **Animations:** `details.animations` turns the scroll animations on or off.
